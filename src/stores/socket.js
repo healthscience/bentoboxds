@@ -8,6 +8,8 @@ import { useChatStore } from '@/stores/chatStore.js'
 import { cuesStore } from "@/stores/cuesStore.js"
 import { besearchStore } from "@/stores/besearchStore.js"
 import { diaryStore } from "@/stores/diaryStore.js"
+import { conductionStore } from "@/stores/conductionStore.js"
+import { isInstrumentPeer } from "@/stores/hopUtility/peerRoleUtility.js"
 
 export const useSocketStore = defineStore({
   id: "socket",
@@ -20,6 +22,7 @@ export const useSocketStore = defineStore({
     accStore: accountStore(),
     besearchStore: besearchStore(),
     diaryStore: diaryStore(),
+    conductionStore: conductionStore(),
     jwt: '',
     count: 0,
     websocket: {},
@@ -67,7 +70,14 @@ export const useSocketStore = defineStore({
       this.messages.push(received)
       // parse and route to logic processing
       if (received.type === 'account') {
-        this.accStore.processReply(received)
+        if (received.action === 'peer-history' && Array.isArray(received.data)) {
+          const instruments = received.data.filter(isInstrumentPeer)
+          const warmPeers = received.data.filter((peer) => !isInstrumentPeer(peer))
+          this.conductionStore.applyHistory(instruments)
+          this.accStore.processReply({ ...received, data: warmPeers })
+        } else {
+          this.accStore.processReply(received)
+        }
       } else if (received.type === 'bentobox') {
         this.bentoboxStore.processReply(received)
       } else if (received.type === 'chat') {
@@ -106,6 +116,8 @@ export const useSocketStore = defineStore({
         this.besearchStore.processReply(received)
       } else if (received.type === 'heliclock') {
         this.diaryStore.processHeliReply(received)
+      } else if (received.type === 'conduction') {
+        this.conductionStore.processReply(received)
       }
     },
     send_message (data) {

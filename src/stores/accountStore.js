@@ -7,6 +7,7 @@ import { libraryStore } from '@/stores/libraryStore.js'
 import { bentoboxStore } from "@/stores/bentoboxStore.js"
 import PeersUtility from '@/stores/hopUtility/peersUtility.js'
 import SpaceUtility from '@/stores/hopUtility/spaceContentUtil.js'
+import { isInstrumentPeer, isLegacyInstrumentName, warmPeersOnly } from '@/stores/hopUtility/peerRoleUtility.js'
 
 export const accountStore = defineStore('account', {
   state: () => ({
@@ -42,6 +43,9 @@ export const accountStore = defineStore('account', {
     genesisIntent: null,
     incomingWasmBuffer: null
   }),
+  getters: {
+    warmPeerList: (state) => warmPeersOnly(state.warmPeers)
+  },
   actions: {
     sendMessageHOP (message) {
       this.sendSocket.init_chat()
@@ -191,28 +195,30 @@ export const accountStore = defineStore('account', {
       } else if (received.action === 'network-keys') {
         this.networkInfo.publickey = received.data.publickey
       } else if (received.action === 'peer-new-relationship') {
-        this.checkPeerStatus(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.checkPeerStatus(received.data)
       } else if (received.action === 'peer-share-topic') {
         this.updateTopicSetter(received.data)
       } else if (received.action === 'network-peer-disconnect') {
-        this.updatePeerDisconnect(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.updatePeerDisconnect(received.data)
       } else if (received.action === 'invite-live-accepted') {
-        this.updatePeerlive(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.updatePeerlive(received.data)
       } else if (received.action === 'network-peer-name') {
-        this.updatePeerName(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.updatePeerName(received.data)
       } else if (received.action === 'complete-topic-save') {
       } else if (received.action === 'peer-share-fail') {
         // ask peer if want to save and try again?
         this.setNotifyFailConnection(received.data)
       } else if (received.action === 'peer-history') {
-        this.warmPeers = received.data
+        this.warmPeers = warmPeersOnly(received.data)
       } else if (received.action === 'network-peer-live') {
-        this.updateWarmPeerLive(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.updateWarmPeerLive(received.data)
       } else if (received.action === 'peer-record-saved') {
-        this.updatePeerlive(received.data)
-        this.checkPeerStatus(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) {
+          this.updatePeerlive(received.data)
+          this.checkPeerStatus(received.data)
+        }
       } else if (received.action === 'peer-reconnected-verify') {
-        this.updateTopicPeertoNetwork(received.data)
+        if (!isInstrumentPeer(received.data) && !isLegacyInstrumentName(received.data)) this.updateTopicPeertoNetwork(received.data)
       }
     },
     persistSovereign () {
@@ -267,6 +273,7 @@ export const accountStore = defineStore('account', {
       const hexContract = this.storeLibrary.utilLibrary.convertBinaryToHex(update);
       let updatePeerList = []
       for (let wpeer of this.warmPeers) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
         if (wpeer.key === hexContract.key) {
           updatePeerList.push(hexContract)
           // update peer invite gen list
@@ -292,6 +299,7 @@ export const accountStore = defineStore('account', {
       // loop over warm peers and match on topic, then update public key  (rotate topic coming next)
       let updateLiveList = []
       for (let wpeer of this.warmPeers) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
         if (wpeer.value.concept.topic === update.topic) {
           wpeer.value.concept.publickey = update.publickey
           wpeer.value.concept.live = true
@@ -306,6 +314,7 @@ export const accountStore = defineStore('account', {
       const hexContract = this.storeLibrary.utilLibrary.convertBinaryToHex(update);
       let updateNameList = []
       for (let wpeer of this.warmPeers) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
         if (wpeer.key === hexContract.key) {
           let peerOrg = wpeer
           peerOrg.value.concept.name = hexContract.value.concept.name
@@ -317,16 +326,23 @@ export const accountStore = defineStore('account', {
       this.warmPeers = updateNameList
     },
     updatePeerlive (update) {
+      if (isInstrumentPeer(update) || isLegacyInstrumentName(update)) return
       const hexContract = this.storeLibrary.utilLibrary.convertBinaryToHex(update);
       hexContract.value.concept.matched = true
       hexContract.value.concept.live = true
       this.warmPeers.push(hexContract)
     },
+    removeWarmPeerByKey (key) {
+      if (!key) return
+      this.warmPeers = this.warmPeers.filter((peer) => peer.key !== key)
+    },
     updatePeerDisconnect (update) {
+      if (isInstrumentPeer(update) || isLegacyInstrumentName(update)) return
       let updateNameList = []
-      const hexContract = update.publickey // this.storeLibrary.utilLibrary.convertBinaryToHex(update.peercontract);
+      const peerKey = update.publickey // this.storeLibrary.utilLibrary.convertBinaryToHex(update.peercontract);
       for (let wpeer of this.warmPeers) {
-        if (wpeer.key === hexContract.key) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
+        if (wpeer.key === peerKey) {
           let peerOrg = wpeer
           peerOrg.value.concept.matchted = true
           peerOrg.value.concept.live = false
@@ -352,6 +368,7 @@ export const accountStore = defineStore('account', {
       this.inviteListGenerated = updateInviteList
     },
     checkPeerStatus (peer) {
+      if (isInstrumentPeer(peer) || isLegacyInstrumentName(peer)) return
       // brand new peer first time or update save for topic
       /* let warmMatch = {}
       for (let wpeer of this.warmPeers) {
@@ -375,6 +392,7 @@ export const accountStore = defineStore('account', {
       // update warm peer set status to live connection
       let livePeerList = []
       for (let wpeer of this.warmPeers) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
         if (wpeer.key === peerIn.peercontract
         ) {
           wpeer.value.concept.live = true

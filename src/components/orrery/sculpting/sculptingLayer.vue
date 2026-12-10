@@ -21,7 +21,7 @@
             <!-- Button is now optional since the spine is reactive, but kept for manual checks -->
             <button v-if="activeTab === 'exoCue'" class="sculpt-btn secondary" @click="evaluatePeerConfidence()">CHECK COMPATIBILITY</button>
             <button v-if="activeTab === 'exoCue'" class="sculpt-btn primary" :disabled="!graftingConfidence.executable" @click="makeGraftExocue()">GRAFT exoCue</button>
-            <button v-if="activeTab === 'HOPstory'" class="sculpt-btn primary" @click="makeHOPstory()">Send HOPstory</button>
+            <button v-if="activeTab === 'HOPstory'" class="sculpt-btn primary" :disabled="!canSendHOPstory" @click="makeHOPstory()">Send HOPstory</button>
           </div>
           <div id="feedback-save-exocue" v-if="exocueContractFeedback === true">
             Feedback message.
@@ -58,10 +58,10 @@
                 </div>
                 <div
                   v-for="exocue in storeExoCue.organelles"
-                  :key="exocue.key"
+                  :key="exocue.contract?.key"
                   class="seed-item"
                   draggable="true"
-                  @dragstart="handleSeedDragStart($event, exocue, 'exocue')"
+                  @dragstart="handleExoCueDragStart($event, exocue.contract?.key)"
                 >
                   <div class="seed-info">
                     <span class="seed-name">{{ getDirectValue(exocue.contract.value.concept.cue)?.value.concept.datatype.concept.name }}</span>
@@ -81,8 +81,6 @@
                   v-for="seed in storeOrgo.orgoMorphogens"
                   :key="seed.key"
                   class="seed-item"
-                  draggable="true"
-                  @dragstart="handleSeedDragStart($event, seed, 'orgo')"
                 >
                   <div class="seed-info">
                     <span class="seed-name">{{ getOrgoValue(seed).value?.concept?.datatype?.concept?.name }}</span>
@@ -102,8 +100,6 @@
                   v-for="texture in gelleStore.gelleMorphogens"
                   :key="texture.key"
                   class="seed-item"
-                  draggable="true"
-                  @dragstart="handleSeedDragStart($event, texture, 'gelle')"
                 >
                   <div class="seed-info">
                     <span class="seed-name">{{ getGelleValue(texture).value.concept.datatype.concept.name }}</span>
@@ -116,41 +112,42 @@
               </div>
               <div class="seed-section">
                 <div id="instruments-menu">
-                  <h6>Instruments</h6>
+                  <h6>Conduction Instruments</h6>
                   <div id="new-orgo" @click.stop="builNewInstrument('instrument')">new</div>
-                  <div
-                    v-if="storeLibrary.privateFileIndex.length > 0" v-for="file in storeLibrary.privateFileIndex"
-                    :key="file.path"
-                    class="seed-item"
-                    draggable="true"
-                    @dragstart="handleInstrumentDragStart($event, file, 'file')"
-                    @click="snapOrgoToDevice(device)"
-                  >
-                    <div class="seed-info">
-                      <span class="seed-name">{{ file.customMetadata.type.name }}</span>
-                      <span class="seed-edit">
-                        Edit
-                      </span>
-                    </div>
-                  </div>
-
                 </div>
-                <div
-                  v-for="device in activeInstruments"
-                  :key="device.contract.key"
-                  class="seed-item device"
-                  draggable="true"
-                  @dragstart="handleInstrumentDragStart($event, device)"
-                  @click="snapOrgoToDevice(device)"
-                >
-                  <div class="seed-icon">
+                <div v-if="radiaInstruments.length === 0" class="bay-note">No conduction instruments coupled</div>
+                <div v-for="inst in radiaInstruments" :key="inst.conductID" class="instrument-group">
+                  <button class="instrument-toggle" @click="toggleRadia(inst)">
+                    <span class="device-status-dot" :class="{ online: inst.live }"></span>
+                    <span class="instrument-name">{{ inst.instrument || inst.name || 'radia' }}</span>
+                    <span class="instrument-chevron">{{ radiaExpanded[inst.conductID] ? '▾' : '▸' }}</span>
+                  </button>
+                  <div v-if="radiaExpanded[inst.conductID]" class="instrument-sublist">
+                    <div class="sublist-label">Overlay-data templates</div>
+                    <div v-if="storeOverlay.conductionData.length === 0" class="bay-note">No templates minted yet</div>
                     <div
-                      class="device-status-dot"
-                      :class="{ online: device.online }"
-                    ></div>
-                  </div>
-                  <div class="seed-info">
-                    <span class="seed-name">{{ device.contract.value.concept.name }}</span>
+                      v-for="tpl in storeOverlay.conductionData"
+                      :key="tpl.contract?.key"
+                      class="seed-item"
+                      draggable="true"
+                      @dragstart="handleTemplateDragStart($event, tpl)"
+                    >
+                      <div class="seed-info">
+                        <span class="seed-name">{{ tpl.contract?.value?.concept?.name || shortKey(tpl.contract?.key) }}</span>
+                      </div>
+                    </div>
+                    <div class="sublist-label">Conduction-data (Radia)</div>
+                    <div v-if="conductionStatus(inst.conductID) === 'loading'" class="bay-note">Loading…</div>
+                    <div v-else-if="conductionStatus(inst.conductID) === 'timeout'" class="bay-note">Could not load — <button class="link-btn" @click="storeConduction.requestLibrary(inst.conductID)">retry</button></div>
+                    <div v-else-if="conductionOverlays(inst.conductID).length === 0" class="bay-note">No conduction-data yet</div>
+                    <div v-for="rec in conductionOverlays(inst.conductID)"
+                      :key="rec.key"
+                      class="seed-item static"
+                    >
+                      <div class="seed-info">
+                        <span class="seed-name">{{ rec.key }}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -304,41 +301,60 @@
 
           <!-- HOPstory tab content -->
           <div class="hopstory-stage" v-if="activeTab === 'HOPstory'">
-            <div class="lab-bay hopstory-bay" @drop.prevent="handleHopstoryDrop($event, 'exoCue')" @dragover.prevent>
+            <div class="lab-bay hopstory-bay" @drop.prevent="handleExoCueDrop" @dragover.prevent>
               <header class="bay-header">
                 <h4>exoCue</h4>
               </header>
-              <div v-if="hopstoryItems.exoCue.length === 0" class="bay-placeholder">
-                Drop exoCue Here
+              <div v-if="!hopstoryExoCue" class="bay-placeholder">
+                Drop a minted exoCue Here
               </div>
-              <div v-for="key in hopstoryItems.exoCue" :key="key" class="active-instance mini">
-                <span class="instance-name">{{ key }}</span>
+              <div v-else class="active-instance mini">
+                <div class="instance-header">
+                  <span class="instance-name">{{ shortKey(hopstoryExoCue) }}</span>
+                  <button class="remove-btn" @click="hopstoryExoCue = null">✕</button>
+                </div>
               </div>
             </div>
 
-            <div class="lab-bay hopstory-bay" @drop.prevent="handleHopstoryDrop($event, 'Instrument')" @dragover.prevent>
+            <div class="lab-bay hopstory-bay" @drop.prevent="handleTemplateDrop" @dragover.prevent>
               <header class="bay-header">
                 <h4>Instrument</h4>
               </header>
-              <div v-if="hopstoryItems.Instrument.length === 0" class="bay-placeholder">
-                Drop Instrument Here
+              <div v-if="!instrumentBinding" class="bay-placeholder">
+                Drop an overlay-data template Here
               </div>
-              <div v-for="key in hopstoryItems.Instrument" :key="key" class="active-instance mini">
-                <span class="instance-name">{{ key }}</span>
+              <div v-else class="active-instance mini">
+                <div class="instance-header">
+                  <span class="instance-name">template {{ shortKey(instrumentBinding.templateKey) }}</span>
+                  <button class="remove-btn" @click="clearInstrumentBinding">✕</button>
+                </div>
+                <div v-if="instrumentBinding.conductID" class="instance-status bound">
+                  conduction-data: {{ instrumentBinding.instrumentName }} ({{ shortKey(instrumentBinding.conductID) }})
+                </div>
+                <div v-if="radiaInstruments.length === 0" class="instance-status">No conduction instruments coupled — couple a Radia first.</div>
+                <div v-else class="instrument-picker">
+                  <label class="sublist-label" for="conductid-pick">Which conduction instrument feeds this story?</label>
+                  <select id="conductid-pick" class="conductid-select" @change="pickConductionSource($event.target.value)">
+                    <option value="" disabled selected>Select instrument…</option>
+                    <option v-for="row in radiaInstruments" :key="row.conductID" :value="row.conductID">{{ row.instrument || row.name || row.codename || row.conductID }}</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <div class="lab-bay hopstory-bay" @drop.prevent="handleHopstoryDrop($event, 'emulation')" @dragover.prevent>
+            <div class="lab-bay hopstory-bay">
               <header class="bay-header">
                 <h4>Emulation World</h4>
               </header>
-              <div v-if="hopstoryItems.emulation.length === 0" class="bay-placeholder">
-                Drop Emulation World Here
+              <div class="emulation-fixed">
+                <span class="instance-name">body</span>
+                <span class="instance-tag">main theatre wiring lands in phase 2</span>
               </div>
-              <div class="">emulation: {{ storeAI.activeWorld }}</div>
-              <div v-for="key in hopstoryItems.emulation" :key="key" class="active-instance mini">
-                <span class="instance-name">{{ key }}</span>
-              </div>
+            </div>
+            <div v-if="storeAI.hopstoryStatus !== 'idle'" class="hopstory-status" :class="storeAI.hopstoryStatus">
+              <template v-if="storeAI.hopstoryStatus === 'sending'">Sending HOPstory…</template>
+              <template v-else-if="storeAI.hopstoryStatus === 'ok'">HOPstory ingested<span v-if="storeAI.hopstoryResult && storeAI.hopstoryResult.entityId != null"> — entity {{ storeAI.hopstoryResult.entityId }}</span></template>
+              <template v-else>HOPstory error<span v-if="storeAI.hopstoryResult && storeAI.hopstoryResult.message">: {{ storeAI.hopstoryResult.message }}</span></template>
             </div>
           </div>
         </main>
@@ -354,7 +370,9 @@ import { cuesStore } from "@/stores/cuesStore.js";
 import { useOrgoStore } from '@/stores/orgoStore.js'
 import { useExocueStore } from '@/stores/exocueStore.js'
 import { useGelleStore } from '@/stores/gelleStore.js'
-import { useOverlayStore }from '@/stores/overlayStore.js' 
+import { useOverlayStore }from '@/stores/overlayStore.js'
+import { conductionStore } from '@/stores/conductionStore.js'
+import { captureOverlays } from '@/stores/hopUtility/conductionLibraryUtility.js'
 import { aiInterfaceStore } from "@/stores/aiInterface.js";
 import { libraryStore } from "@/stores/libraryStore.js";
 
@@ -373,6 +391,7 @@ const storeExoCue = useExocueStore()
 const storeOverlay = useOverlayStore()
 const storeAI = aiInterfaceStore();
 const storeLifestrap = lifestrapStore();
+const storeConduction = conductionStore();
 const storeLibrary = libraryStore();
 
 const isDarkMode = ref(false);
@@ -385,8 +404,37 @@ const editingOrgoKey = ref(null);
 const editingGelleId = ref(null);
 const validCueOrgoGellPair = ref('');
 const validationReason = ref('');
-let storyInstrument = ref(null)
-let storyExocue = ref(null)
+const canSendHOPstory = computed(() =>
+  Boolean(hopstoryExoCue.value) &&
+  Boolean(instrumentBinding.value && instrumentBinding.value.conductID && instrumentBinding.value.templateKey) &&
+  storeAI.hopstoryStatus !== 'sending'
+);
+
+const radiaInstruments = computed(() =>
+  storeConduction.rows.filter((row) => row.conductID)
+);
+
+const radiaExpanded = ref({});
+
+const shortKey = (key) => {
+  if (!key || typeof key !== 'string') return '';
+  return key.length > 18 ? `${key.slice(0, 10)}…${key.slice(-6)}` : key;
+};
+
+const instrumentLabel = (row) => (row && (row.instrument || row.name || row.codename)) || 'instrument';
+
+const conductionStatus = (conductID) => storeConduction.libraryStatus[conductID] || 'idle';
+
+const conductionOverlays = (conductID) =>
+  captureOverlays(storeConduction.library[conductID]?.overlays || []);
+
+const toggleRadia = (inst) => {
+  const next = !radiaExpanded.value[inst.conductID];
+  radiaExpanded.value = { ...radiaExpanded.value, [inst.conductID]: next };
+  if (next && !['ready', 'loading'].includes(conductionStatus(inst.conductID))) {
+    storeConduction.requestLibrary(inst.conductID);
+  }
+};
 
 /* computed */
 const exocueContractFeedback = (() => {
@@ -451,25 +499,69 @@ const isOpen = computed(() => {
 
 const activeOrgos = computed(() => storeOrgo.activeOrgos);
 const activeGelles = computed(() => gelleStore.activeGelles);
-const activeInstruments = computed(() => storeOverlay.conductionData);
-
-const droppedInstruments = ref([]); 
+const instrumentBinding = ref(null);
+const hopstoryExoCue = ref(null);
 
 const activeTab = ref('exoCue');
-const hopstoryItems = ref({
-  exoCue: [],
-  Instrument: [],
-  emulation: []
-});
 
-const handleHopstoryDrop = (e, part) => {
-  let instrumentChosen = ''
-  if (part === 'exoCue') {
-    instrumentChosen = storyExocue.value;
-  } else if (part === 'Instrument') {
-    instrumentChosen = storyInstrument.value;
+const handleExoCueDragStart = (e, exoCueKey) => {
+  if (!exoCueKey) return;
+  e.dataTransfer.setData('application/x-hopstory-exocue', exoCueKey);
+  e.dataTransfer.effectAllowed = 'copy';
+};
+
+const handleTemplateDragStart = (e, tpl) => {
+  const templateKey = tpl?.contract?.key || tpl?.contract;
+  if (!templateKey) return;
+  e.dataTransfer.setData('application/x-overlay-template', JSON.stringify({ templateKey }));
+  e.dataTransfer.effectAllowed = 'copy';
+};
+
+const handleExoCueDrop = (e) => {
+  const key = e.dataTransfer.getData('application/x-hopstory-exocue');
+  if (key) {
+    hopstoryExoCue.value = key;
+    storeAI.hopstoryStatus = 'idle';
   }
-  hopstoryItems.value[part].push(instrumentChosen)
+};
+
+const handleTemplateDrop = (e) => {
+  const raw = e.dataTransfer.getData('application/x-overlay-template');
+  storeAI.hopstoryStatus = 'idle';
+  if (!raw) return;
+  try {
+    const { templateKey } = JSON.parse(raw);
+    if (!templateKey) return;
+    const instruments = radiaInstruments.value;
+    if (instruments.length === 1) {
+      const inst = instruments[0];
+      instrumentBinding.value = {
+        templateKey,
+        conductID: inst.conductID,
+        instrumentName: instrumentLabel(inst)
+      };
+    } else {
+      instrumentBinding.value = { templateKey, conductID: null, instrumentName: null };
+    }
+  } catch (err) {
+    console.warn('ignoring malformed overlay-template drop', err);
+  }
+};
+
+const pickConductionSource = (conductID) => {
+  if (!instrumentBinding.value || !conductID) return;
+  const inst = radiaInstruments.value.find((row) => row.conductID === conductID);
+  instrumentBinding.value = {
+    ...instrumentBinding.value,
+    conductID,
+    instrumentName: instrumentLabel(inst)
+  };
+  storeAI.hopstoryStatus = 'idle';
+};
+
+const clearInstrumentBinding = () => {
+  instrumentBinding.value = null;
+  storeAI.hopstoryStatus = 'idle';
 };
 
 const closeLayer = () => {
@@ -488,10 +580,6 @@ const handleSaveNewSeed = (seedData) => {
   selectedOGtype.value = '';
 };
 
-const handleSeedDragStart = (e, seed, type) => {
-  storyExocue.value = seed.contract.key
-};
-
 const handleSeedDrop = (e, targetType) => {
   const rawData = e.dataTransfer.getData("application/besearch-seed");
   if (!rawData) return;
@@ -505,41 +593,10 @@ const handleSeedDrop = (e, targetType) => {
   }
 };
 
-const handleInstrumentDragStart = (e, device) => {
-  storyInstrument.value = device
-  e.dataTransfer.setData(
-    "application/besearch-instrument",
-    JSON.stringify(device),
-  );
-};
-
-const handleInstrumentDrop = (e, file) => {
-  const dataRaw = e.dataTransfer.getData("application/besearch-instrument");
-  if (!dataRaw) return;
-  const device = JSON.parse(dataRaw);
-  if (!droppedInstruments.value.find((d) => d.id === device.id)) {
-    droppedInstruments.value.push(device);
-  }
-};
-
-const removeInstrument = (id) => {
-  droppedInstruments.value = droppedInstruments.value.filter(
-    (d) => d.id !== id,
-  );
-};
-
 const handleGraftDrop = (e, instanceId) => {
   const word = e.dataTransfer.getData("text/plain");
   if (word) {
     // Handling drops natively
-  }
-};
-
-const snapOrgoToDevice = (device) => {
-  if (activeOrgos.value.length > 0) {
-    const firstOrgo = activeOrgos.value[0];
-    firstOrgo.params.amplitude = 75;
-    firstOrgo.params.wavelength = 40;
   }
 };
 
@@ -649,7 +706,6 @@ watch(
     if (cycle && cycle.state.grafting) {
       storeOrgo.activeOrgos = JSON.parse(JSON.stringify(cycle.state.grafting.activeOrgos || []));
       gelleStore.activeGelles = JSON.parse(JSON.stringify(cycle.state.grafting.activeGelles || []));
-      droppedInstruments.value = JSON.parse(JSON.stringify(cycle.state.grafting.droppedInstruments || []));
     }
   },
   { immediate: true }
@@ -700,13 +756,16 @@ const makeGraftExocue = () => {
 }
 
 const makeHOPstory = () => {
-  // Structure the payload for the HOPstory from collected state
-  let hopstoryData = {
-    exoCue: hopstoryItems.value.exoCue,
-    Instrument: hopstoryItems.value.Instrument,
-    emulation: storeAI.activeWorld // hopstoryItems.value.emulation 
-  }
-  storeAI.prepareHOPstory(hopstoryData)
+  if (!canSendHOPstory.value) return;
+  const binding = instrumentBinding.value;
+  storeAI.prepareHOPstory({
+    exoCue: [hopstoryExoCue.value],
+    instrument: {
+      template: binding.templateKey,
+      conductionData: { conductID: binding.conductID }
+    },
+    emulation: 'body'
+  })
 }
 
 const builNewInstrument = () => {
@@ -1462,4 +1521,7 @@ const builNewInstrument = () => {
   opacity: 1;
   color: #ef5350;
 }
+.instrument-picker { display: grid; gap: 6px; margin-top: 6px; }
+.conductid-select { background: inherit; color: inherit; border: 1px solid rgba(0, 121, 107, 0.4); border-radius: 6px; padding: 6px 8px; font-size: 0.75rem; }
+.seed-item.static { cursor: default; opacity: 0.85; }
 </style>

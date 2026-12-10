@@ -211,7 +211,7 @@ import SocialGraph from '@/components/toolbars/account/graphs/socialGraph.vue'
 
   /* computed */
   const peerNetwork = computed(() => {
-    return storeAccount.warmPeers
+    return storeAccount.warmPeerList
   })
 
   const inviteList = computed(() => {

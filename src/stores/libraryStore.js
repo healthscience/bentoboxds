@@ -15,6 +15,7 @@ import { useOrgoStore } from '@/stores/orgoStore.js'
 import { useGelleStore } from '@/stores/gelleStore.js'
 import { useExocueStore } from '@/stores/exocueStore.js'
 import { useOverlayStore } from '@/stores/overlayStore.js'
+import { conductionStore } from '@/stores/conductionStore.js'
 
 export const libraryStore = defineStore('librarystore', {
   state: () => ({
@@ -230,6 +231,10 @@ export const libraryStore = defineStore('librarystore', {
       this.sendSocket.send_message(messageHOP)
     },
     processReply (message, questionStart) {
+      if (message.action === 'conduction') {
+        conductionStore().processLibraryReply(message)
+        return
+      }
       if (message.action === 'save-file') {
         this.describeSource = message.data
         // set message

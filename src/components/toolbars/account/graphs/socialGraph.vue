@@ -23,11 +23,11 @@ import { accountStore } from '@/stores/accountStore.js'
 
   /* computed */
   const peerConnections = computed(() => {
-    return storeAccount.warmPeers
+    return storeAccount.warmPeerList
   })
 
   /* watch */
-  watch(() => storeAccount.warmPeers, (newPeers, existingPeers) => {
+  watch(() => storeAccount.warmPeerList, (newPeers, existingPeers) => {
     updatePeerRelationships(newPeers)
   },
    { deep: true }
@@ -45,7 +45,7 @@ import { accountStore } from '@/stores/accountStore.js'
     // take know peer connection and chart, then watcher will pick up others
     // put peer account at center of graph
     socialGraph.addNode("1", { label: "me", x: 0, y: 0, size: 20, color: "blue" })
-    updatePeerRelationships(storeAccount.warmPeers)
+    updatePeerRelationships(storeAccount.warmPeerList)
   }
 
   const updatePeerRelationships = (updatePeers) => {

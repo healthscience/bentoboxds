@@ -58,6 +58,12 @@
             @click="currentCategory = 'visualise'">
             Visualise
           </button>
+          <button
+            v-if="props.scope === 'private'"
+            :class="{ active: currentCategory === 'conduction' }"
+            @click="currentCategory = 'conduction'">
+            Conduction
+          </button>
         </nav>
       </aside>
 
@@ -93,6 +99,7 @@
           :contracts="storeLibrary.visualisationContracts" 
           title="Visualise Contracts">
         </reference-contract-list>
+        <library-conduction v-else-if="currentCategory === 'conduction' && props.scope === 'private'"></library-conduction>
       </main>
     </div>
   </div>
@@ -104,8 +111,9 @@ import LibraryExocues from '@/components/library/explorer/libraryExocues.vue'
 import LibraryOrgo from '@/components/library/explorer/libraryOrgo.vue'
 import LibraryGelle from '@/components/library/explorer/libraryGelle.vue'
 import LibraryOverlay from '@/components/library/explorer/libraryOverlay.vue'
+import LibraryConduction from '@/components/library/explorer/conductionLibrary.vue'
 import ReferenceContractList from '@/components/library/contracts/list/ReferenceContractList.vue'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { libraryStore } from '@/stores/libraryStore.js'
 
 const props = defineProps({
@@ -117,6 +125,10 @@ const props = defineProps({
 
 const storeLibrary = libraryStore()
 const currentCategory = ref('cues')
+
+watch(() => props.scope, (scope) => {
+  if (scope !== 'private' && currentCategory.value === 'conduction') currentCategory.value = 'cues'
+})
 </script>
 
 <style scoped>

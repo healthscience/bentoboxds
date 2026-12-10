@@ -26,7 +26,7 @@ import { accountStore } from '@/stores/accountStore.js'
 
   /* computed */
   const socialGraphList = computed(() => {
-    return storeAccount.warmPeers
+    return storeAccount.warmPeerList
   })
 
 </script>

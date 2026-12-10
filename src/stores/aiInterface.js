@@ -11,6 +11,7 @@ import ChatUtilty from "@/stores/hopUtility/chatUtility.js";
 import ChatspaceUtilty from "@/stores/hopUtility/chatspaceUtility.js";
 import ExperienceOrchestrator from "@/stores/hopUtility/experienceOrchestrator.js";
 import { accountStore } from "@/stores/accountStore.js";
+import { isInstrumentPeer, isLegacyInstrumentName } from "@/stores/hopUtility/peerRoleUtility.js";
 import { cuesStore } from "@/stores/cuesStore.js";
 import { teachingStore } from "@/stores/teachingStore.js";
 import { besearchStore } from "@/stores/besearchStore.js";
@@ -47,6 +48,8 @@ export const aiInterfaceStore = defineStore("beebeeAIstore", {
       experienceOrchestrator: null,
       currentMode: "zen",
       activeWorld: "orbit",
+      hopstoryStatus: 'idle',
+      hopstoryResult: null,
       newLifestrap: false,
       isInitialState: true,
       activeLifeStrapID: "",
@@ -315,6 +318,11 @@ export const aiInterfaceStore = defineStore("beebeeAIstore", {
           // add to list for library viewer
           // this.storeOverlay.saveOverlayContract(received.data)
           break;
+
+        case "hopstory-ack":
+          this.hopstoryStatus = (received.data && received.data.status === 'ok') ? 'ok' : 'error';
+          this.hopstoryResult = received.data || null;
+          break;
       }
 
       if (received.bbid) {
@@ -339,6 +347,7 @@ export const aiInterfaceStore = defineStore("beebeeAIstore", {
     handleWarmPeers(peers) {
       if (!Array.isArray(peers)) return;
       for (let wpeer of peers) {
+        if (isInstrumentPeer(wpeer) || isLegacyInstrumentName(wpeer)) continue
         const hexContract = this.storeLibrary.utilLibrary.convertBinaryToHex(wpeer);
         this.storeAcc.warmPeers.push(hexContract);
       }
@@ -360,7 +369,7 @@ export const aiInterfaceStore = defineStore("beebeeAIstore", {
       }
     },
     preparePublicConfirm(item, peer) {
-      let matchPeername = peer === "" ? this.storeAcc.warmPeers.find((p) => p.key === item.data.publickey) : peer;
+      let matchPeername = peer === "" ? this.storeAcc.warmPeerList.find((p) => p.key === item.data.publickey) : peer;
       let newBBID = "23232";
       let pairBB = {
         question: { bbid: newBBID, data: { active: true, text: "Please confirm adding board to public library sent by " + (matchPeername?.value?.name || "unknown") } },
@@ -371,18 +380,22 @@ export const aiInterfaceStore = defineStore("beebeeAIstore", {
       this.chatBottom++;
     },
     prepareHOPstory (storyData) {
+      const storyId = (storyData && storyData.id) || (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `hopstory-${Date.now()}`);
+      const payload = { ...storyData, id: storyId };
+      this.hopstoryStatus = 'sending';
+      this.hopstoryResult = null;
       let aiMessageout = {}
       aiMessageout.type = 'bbai'
       aiMessageout.reftype = 'ignore'
       aiMessageout.action = 'hopstory'
       aiMessageout.task = 'expand-graft'
       aiMessageout.privacy = 'private'
-      aiMessageout.data = storyData
-      aiMessageout.bbid = ''
+      aiMessageout.data = payload
+      aiMessageout.bbid = storyId
       this.sendSocket.send_message(aiMessageout)
     },
     prepareCuespace(notItem) {
-      let matchPeername = this.storeAcc.warmPeers.find((p) => p.key === notItem.data.publickey);
+      let matchPeername = this.storeAcc.warmPeerList.find((p) => p.key === notItem.data.publickey);
       if (matchPeername) {
         this.sharePeer[notItem.data.data.content.cuecontract.spaceid] = matchPeername.value.name;
       }
