@@ -42,7 +42,7 @@
     "vue-chartjs": "^5.2.0",
     "vue-date-picker": "^2.5.0",
     "vue-dragscroll": "^4.0.5",
-    "vue-i18n": "^10.0.6",
+    "vue-i18n": "^11.4.29",
     "vue-plyr": "^7.0.0",
     "vue-resizable": "^2.1.7",
     "vue-router": "^4.1.6",
@@ -50,7 +50,7 @@
     "vue3-openlayers": "^9.0.1"
   },
   "devDependencies": {
-    "@intlify/unplugin-vue-i18n": "^6.0.5",
+    "@intlify/unplugin-vue-i18n": "^11.2.9",
     "@rushstack/eslint-patch": "^1.1.4",
     "@vitejs/plugin-basic-ssl": "^1.0.1",
     "@vitejs/plugin-vue": "^5.2.1",
