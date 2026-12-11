@@ -180,17 +180,6 @@ let activeTab = ref('peers')
   margin-bottom: 20px;
 }
 
-#peers-listkeys {
-  display: block;
-  border-bottom: 1px solid rgb(233, 230, 230);
-}
-
-#peers-listkeys header {
-  font-size: 1.4em;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
 #ai-peers {
   border-bottom: 1px solid grey;
 }

@@ -65,18 +65,4 @@ import { cuesStore } from '@/stores/cuesStore.js'
   grid-template-columns: 1fr 1fr;
   margin: 2em;
 }
-
-.active {
-background-color: rgb(113, 172, 114);
-}
-
-  @media (min-width: 1024px) {
-
-    #bento-cloning {
-      display: grid;
-      grid-template-columns: 3fr 1fr;
-      border: 1px solid green;
-    }
-
-  }
 </style>

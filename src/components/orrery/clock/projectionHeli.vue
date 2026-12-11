@@ -130,24 +130,10 @@ const confirmEvent = () => { resetToNow(); };
 }
 .clock-display { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .orbital-grid { position: relative; width: 100%; max-width: 550px; }
-.heli-svg { width: 100%; overflow: visible; }
 
 /* Rings & Wedges */
-.track-bg { fill: none; stroke: #f1f5f9; stroke-width: 4; }
-.wedge-year { fill: none; stroke: #3b82f6; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
-.wedge-day { fill: none; stroke: #fbbf24; stroke-width: 6; stroke-linecap: round; }
 
 /* Typography */
-.sun-readout-overlay {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -44%);
-  text-align: center; pointer-events: none;
-}
-.cycles-whole { font-size: 7.5rem; font-weight: 900; line-height: 0.7; color: #1e293b; letter-spacing: -5px; }
-.cycles-decimal { font-size: 1.8rem; font-weight: 700; color: #cbd5e1; font-family: 'Space Mono', monospace; margin-top: 0.5rem; }
-.date-pill {
-  margin-top: 2rem; background: white; padding: 6px 16px; border-radius: 12px;
-  font-size: 0.75rem; font-weight: 800; color: #64748b; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
 
 /* Sidebar & Styling */
 .heli-sidebar { display: flex; flex-direction: column; gap: 2rem; }

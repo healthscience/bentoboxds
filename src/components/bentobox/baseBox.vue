@@ -203,24 +203,6 @@ import { aiInterfaceStore } from '@/stores/aiInterface.js'
   display: block;
 }
 
-#bb-expand-size {
-  display: block;
-  width: 100%;
-  background-color:  rgb(141, 145, 226);
-}
-
-.bb-bar-main {
-  border: 0px solid rgb(182, 182, 236);
-}
-
-#library-summary {
-  border: 1px solid rgb(236, 201, 134);
-}
-
-.mod-key {
-  padding-left: 1em;
-}
-
 @media (min-width: 1024px) {
 
 
@@ -301,13 +283,6 @@ import { aiInterfaceStore } from '@/stores/aiInterface.js'
     border: 2px dashed orange;
     height: auto;
     width: auto;
-  }
-
-  #bb-expand-size {
-    position: relative;
-    width: 100%;
-    height: 40px;
-    background-color: rgb(141, 145, 226);
   }
 
 }

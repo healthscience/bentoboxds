@@ -276,8 +276,6 @@ const describeArc = (x, y, r, start, end) => {
 .current-dot-key { width: 12px; height: 12px; background: white; border: 2px solid #fbce1e; border-radius: 50%; box-shadow: 0 0 10px #fbce1e; }
 
 .track-bg { fill: none; stroke: #f1f5f9; stroke-width: 2; }
-.cell-passed { stroke: #4facfe; stroke-width: 2; fill: none; }
-.cell-future { stroke: #e1e8ed; stroke-width: 2; fill: none; }
 .progress-path { fill: none; stroke: #3b82f6; stroke-width: 4; stroke-linecap: round; }
 .signature-needle { stroke: #f59e0b; stroke-width: 2; }
 .signature-ring-target { fill: none; stroke: #f59e0b; stroke-width: 1; stroke-dasharray: 1, 2; }

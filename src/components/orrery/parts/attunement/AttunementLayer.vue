@@ -379,44 +379,6 @@ const syncWithStore = () => {
   color: #1a202c;
 }
 
-.slot-actions {
-  display: flex;
-  gap: 5px;
-}
-
-.action-icon {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 5px;
-  opacity: 0.6;
-}
-
-.action-icon:hover {
-  opacity: 1;
-}
-
-.attunement-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.action-btn {
-  padding: 10px 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: white;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.action-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
 .attunement-collapsed-bar {
   background: rgba(166, 133, 255, 0.1);
   border: 1px solid rgba(166, 133, 255, 0.3);
@@ -491,16 +453,6 @@ const syncWithStore = () => {
   font-family: "Space Mono", monospace;
 }
 
-.build-besearch-btn {
-  background: #1a202c;
-  color: #00ffcc;
-  border: 1px solid #00ffcc;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .collapse-btn, .expand-icon {
   background: transparent;
   border: none;
@@ -510,42 +462,6 @@ const syncWithStore = () => {
 }
 
 /* Beebee Overlay */
-.beebee-prompt-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 400px;
-  z-index: 100;
-}
-
-.beebee-bubble {
-  background: #1a202c;
-  border: 1px solid #a685ff;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-}
-
-.beebee-bubble p {
-  color: #a685ff;
-  font-family: "Space Mono", monospace;
-  margin-bottom: 20px;
-}
-
-.input-wrapper input {
-  width: 100%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(166,133,255,0.3);
-  padding: 12px;
-  color: #1a202c;
-  border-radius: 10px;
-  outline: none;
-}
-
-.beebee-slide-enter-active {
-  animation: slide-down 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
 
 @keyframes slide-down {
   from { transform: translate(-50%, -150%); opacity: 0; }

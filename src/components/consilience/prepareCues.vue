@@ -325,12 +325,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-#cues-wheel {
-  position: relative;
-  min-height: 200px;
-  margin-bottom: 1rem;
-}
-
 #cues-doughnut {
   display: grid;
   grid-template-columns: 1fr;

@@ -173,34 +173,6 @@ p {
   padding: 1.4em;
 }
 
-.bb-commentary-text {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 100%;
-}
-
-.space-commentary-text {
-  padding: 1.4em;
-}
-
-.space-container-buttons {
-  display: block;
-}
-
-.space-list{
-  display: inline;
-  padding: 0.5em;
-}
-
-.bb-shortcuts {
-  margin: 1em;
-}
-
-.shortcut-buttons {
-  margin-left: 1em;
-  color: darkblue;
-}
-
 @media (min-width: 1024px) {
   p {
     line-height: 2em;
@@ -236,34 +208,6 @@ p {
     display: grid;
     grid-template-columns: 1fr;
     padding: 1.4em;
-  }
-
-  .bb-commentary-text {
-    display: grid;
-    grid-template-columns: 1fr;
-    width: 100%;
-  }
-
-  .space-commentary-text {
-    padding: 1.4em;
-  }
-
-  .space-container-buttons {
-    display: block;
-  }
-
-  .space-list{
-    display: inline;
-    padding: 0.5em;
-  }
-
-  .bb-shortcuts {
-    margin: 1em;
-  }
-
-  .shortcut-buttons {
-    margin-left: 1em;
-    color: darkblue;
   }
 
  }

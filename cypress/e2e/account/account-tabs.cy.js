@@ -15,7 +15,7 @@ describe('Space meun select and submenu tests', () => {
     cy.get('#connection-account').should('be.visible')
     cy.get('#peers-tab').should('exist')
     cy.get('#datastores-tab').should('exist')
-    cy.get('#aiagents-tab').should('exist')
+    cy.get('#conduction-tab').should('exist')
     cy.get('#sovereign-tab').should('exist')
     cy.get("#disconnect-button").should('exist')
     // click on each tab and test the content
@@ -24,7 +24,7 @@ describe('Space meun select and submenu tests', () => {
     cy.get('#datastores-tab').click()
     cy.wait(1000)
     cy.get('#datastore-list').should('exist')
-    cy.get('#aiagents-tab').click()
+    cy.get('#conduction-tab').click()
     cy.wait(1000)
     // cy.get('#aiagents-lists').should('exist')
     cy.get('#sovereign-tab').click()

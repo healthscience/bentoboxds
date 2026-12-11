@@ -584,10 +584,6 @@ const isBentoVisible = computed(() => {
   z-index: 10;
 }
 
-.bento-cell .world-canvas-layer.besearch-active {
-  z-index: 2000;
-}
-
 .bento-cell .fuse-container {
   grid-row: 3;
   z-index: 500;

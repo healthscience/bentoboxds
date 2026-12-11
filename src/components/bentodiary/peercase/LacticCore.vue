@@ -57,10 +57,6 @@ const sunStyle = computed(() => {
 }
 
 /* Add a "Pulsing Aura" for when you hit the redline */
-.metabolic-sun.redlining {
-  animation: pulse-debt 1.5s infinite;
-  border-color: #ff4500;
-}
 
 @keyframes pulse-debt {
   0% { transform: scale(1); box-shadow: 0 0 10px #ff4500; }

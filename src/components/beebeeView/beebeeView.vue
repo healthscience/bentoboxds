@@ -328,12 +328,6 @@ import { besearchStore } from '@/stores/besearchStore.js'
   z-index: 10;
 }
 
-#history-buttons {
-  display: grid;
-  grid-template-columns: 1fr;
-  min-width: 160px;
-}
-
 .history-menu {
   position: relative;
   display: grid;
@@ -538,13 +532,6 @@ import { besearchStore } from '@/stores/besearchStore.js'
     #submenu-active {
       margin-top: v-bind(chatMargin + 'px');
       overflow-y: scroll;
-    }
-
-    #history-buttons {
-      display: grid;
-      grid-template-columns: 1fr;
-      min-width: 160px;
-      height: 140px;
     }
 
     .history-menu {

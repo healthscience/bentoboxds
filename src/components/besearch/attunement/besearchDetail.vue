@@ -228,26 +228,6 @@ const closeCycleToolbar = () => {
   border-radius: 12px;
 }
 
-.cycle-toolbar .status-working {
-  background: #d4edda;
-  color: #155724;
-}
-
-.cycle-toolbar .status-experimentation {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.cycle-toolbar .status-no-effect {
-  background: #f8d7da;
-  color: #721c24;
-}
-
-.cycle-toolbar .status-pending {
-  background: #e2e3e5;
-  color: #383d41;
-}
-
 .cycle-toolbar .empty-state {
   text-align: center;
   padding: 40px;
@@ -300,8 +280,4 @@ const closeCycleToolbar = () => {
   background: #dc3545;
   color: white;
 }
-
-  @media (min-width: 1024px) {
-
-  }
 </style>

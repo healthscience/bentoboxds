@@ -50,10 +50,6 @@ ChartJS.register(ArcElement, Tooltip, Legend) //
 <style scoped>
   @media (min-width: 1024px) {
 
-  #interact-cue {
-    border: 1px solid blue;
-  }
-
   #pie-chart-id {
     display: relative;
     height: 90%;

@@ -316,14 +316,6 @@ onUnmounted(() => {
   transition: background-color 0.5s ease;
 }
 
-.static-cube-nav {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 200;
-}
-
 .tool-grab-wrapper {
   position: absolute;
   transform: translate(-50%, -50%);

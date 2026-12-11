@@ -190,7 +190,7 @@ const onDragStart = (event, word) => {
   padding: 12px 0;
 }
 
-.category-filter, .alphabet-row {
+.category-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -230,25 +230,5 @@ const onDragStart = (event, word) => {
   font-size: 0.75rem;
   opacity: 0.5;
   padding: 8px;
-}
-
-.portal-footer {
-  padding-top: 16px;
-  border-top: 2px solid rgba(0, 0, 0, 0.05);
-  flex-shrink: 0;
-}
-
-.global-find {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.global-find .label {
-  font-size: 0.75rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  color: #718096;
 }
 </style>

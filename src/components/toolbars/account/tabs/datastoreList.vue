@@ -137,14 +137,6 @@ const showKey = (pk, btn) => {
   gap: 15px;
 }
 
-#open-connect {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px;
-  border-radius: 4px;
-  text-align: center;
-}
-
 .peer-ledgers {
   display: grid;
   grid-template-columns: 1fr;

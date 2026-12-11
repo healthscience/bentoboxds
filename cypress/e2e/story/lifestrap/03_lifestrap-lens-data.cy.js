@@ -1,34 +1,28 @@
 describe('Lifestrap Lens Data Flow', () => {
   beforeEach(() => {
-    cy.task("startServer")
+    cy.task('startEmptyServer').should('eq', 'happy')
     cy.login()
   })
 
   afterEach(() => {
-    cy.task("stopServer")
+    cy.task('stopEmptyServer')
   })
 
-  it('verifies that lens data is populated in LifestrapLens component', () => {
-    // 1. Trigger a new lifestrap story to enter the correct state
+  it('verifies persisted lifestrap data is rendered in the lens', () => {
     cy.get('.toggle-life-tools-button').click()
-    cy.contains('.accordion-header', 'Life-straps').click()
+    cy.contains('.accordion-header', 'Life-straps').click({ waitForAnimations: false })
+    cy.get('.life-strap-node', { timeout: 20000 }).should('have.length.at.least', 1)
     cy.contains('button', 'New LifeStrap Story').click()
 
-    // 2. Open the lens (Bottom Panel)
-    // The ExperienceOrchestrator should have opened it, but we ensure it's visible
-    cy.get('.bottom-toggle-button').click({ force: true })
+    const story = 'I swim for longevity and want to maintain a 400IM at age 65.'
+    cy.get('#askinput', { timeout: 20000 }).should('be.visible').type(`${story}{enter}`)
 
-    // 3. Check for the LifestrapLens grid
+    cy.get('.bottom-panel', { timeout: 20000 }).should('be.visible')
     cy.get('.besearch-lens-grid').should('be.visible')
-
-    // 4. Verify that Sieve Columns are present (Right Pane)
     cy.contains('h3', 'Sieve Columns').should('be.visible')
-
-    // 5. Verify the pillars are rendered (capacity and context)
     cy.get('.lens-box.capacity').should('be.visible')
+    cy.get('.lens-box.capacity .variable-tag', { timeout: 20000 }).should('have.length.at.least', 1)
     cy.get('.lens-box.context').should('be.visible')
-    
-    // Note: In a real environment, we'd wait for the socket reply.
-    // For this test, we are verifying the component's readiness to receive and display data.
+    cy.get('.lens-box.context .variable-tag', { timeout: 20000 }).should('have.length.at.least', 1)
   })
 })

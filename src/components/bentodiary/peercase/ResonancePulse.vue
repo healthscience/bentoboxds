@@ -146,8 +146,6 @@ const activeEnvType = computed(() => props.currentEnv || 'indoor');
 
 /* The NEW Environment Layer accents */
 .environment-ring.indoor { stroke: #00f2ff; stroke-width: 1.2; opacity: 0.8; stroke-dasharray: 2 2; }
-.environment-ring.natural { stroke: #b6ff3b; stroke-width: 1.2; opacity: 0.8; }
-.environment-ring.river { stroke: #4d94ff; stroke-width: 1.2; opacity: 0.8; }
 
 .resonance-spoke { stroke: #fff; stroke-width: 0.8; filter: url(#glow); }
 .solar-hand { stroke: #00f2ff; stroke-width: 0.4; stroke-dasharray: 1 1; }

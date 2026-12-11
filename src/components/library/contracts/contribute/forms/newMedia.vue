@@ -32,10 +32,5 @@ input {
   width: 40vw;
   margin-bottom: 1em;
 }
-
-  @media (min-width: 1024px) {
-
-
-  }
   
 </style>

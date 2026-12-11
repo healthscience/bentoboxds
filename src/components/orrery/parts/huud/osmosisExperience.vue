@@ -248,14 +248,6 @@ const selectItem = (item) => {
   letter-spacing: 0.5px;
 }
 
-.status-indicator.live {
-  color: #ff4b2b;
-}
-
-.status-indicator.closed {
-  color: #64748b;
-}
-
 .topic-name {
   font-weight: 600;
   font-size: 0.9rem;

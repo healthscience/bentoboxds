@@ -214,27 +214,6 @@ watch(
   width: 100%;
 }
 
-.heli-svg {
-  width: 100%;
-  overflow: visible;
-}
-
-.track-bg { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 4; }
-.wedge-year { fill: none; stroke: #3b82f6; stroke-width: 4; stroke-linecap: round; }
-.wedge-day { fill: none; stroke: #fbbf24; stroke-width: 6; stroke-linecap: round; }
-
-.sun-readout-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -44%);
-  text-align: center;
-  pointer-events: none;
-}
-
-.cycles-whole { font-size: 4rem; font-weight: 900; line-height: 0.7; color: #1a202c; letter-spacing: -2px; }
-.cycles-decimal { font-size: 1rem; font-weight: 700; color: #718096; font-family: "Space Mono", monospace; margin-top: 0.2rem; }
-
 .controls-section {
   flex: 1;
   display: flex;

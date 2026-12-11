@@ -58,21 +58,11 @@ import { libraryStore } from '@/stores/libraryStore.js'
 </script>
 
 <style scoped>
-.active {
-  background-color: darkblue;
-  border: 1px solid lightblue;
-}
-
 @media (min-width: 1024px) {
 
   #research-box {
     height: 300px;
     width: 100%;
-  }
-
-  .active {
-    background-color: darkblue;
-    border: 1px solid lightblue;
   }
 
   #research-bar {

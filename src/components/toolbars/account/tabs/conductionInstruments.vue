@@ -283,11 +283,6 @@ onBeforeUnmount(() => {
   font-size: 0.85em;
 }
 
-.status-badge.expired {
-  background-color: #fff5f5;
-  color: #c53030;
-}
-
 .status-badge.awaiting {
   background-color: #fffaf0;
   color: #975a16;
@@ -296,11 +291,6 @@ onBeforeUnmount(() => {
 .status-badge.live {
   background-color: #f0fff4;
   color: #276749;
-}
-
-.status-badge.offline {
-  background-color: #edf2f7;
-  color: #4a5568;
 }
 
 .status-badge.needs-regeneration {

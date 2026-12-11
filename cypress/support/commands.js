@@ -14,26 +14,40 @@ Cypress.Commands.add('setupGenesis', (password = 'testbee') => {
   
   // Open Account Modal
   cy.get("#self-auth-connect").should('be.visible').click()
-  
+
+  // Wait until HOP reports back: either the fresh-genesis .ready-state, or
+  // the returning-peer password field. On a brand-new HOP store, HOP takes a
+  // moment to answer, so neither exists right after the modal opens.
+  cy.get('body', { timeout: 60000 }).should(($body) => {
+    const fresh = $body.find('.ready-state').length > 0
+    const returning = $body.find('.genesis-gate .loading-spinner input[type="password"]').length > 0
+    expect(fresh || returning, 'fresh genesis or returning peer form to appear').to.be.true
+  })
+
   // Check if we are in Genesis mode (Ready state) or if identity already exists
   cy.get('body').then(($body) => {
     if ($body.find('.ready-state').length > 0) {
-      cy.log('First time setup: Genesis Gate Ready')
+      cy.log('First time setup: create genesis identity')
       cy.get('.ready-state').find('input[type="password"]').type(password)
       cy.get('.ready-state').find('.sign-button').click()
-    } else if ($body.find('.genesis-gate').length > 0) {
-      cy.log('Returning peer: entering password')
-      cy.get('.genesis-gate').find('input[type="password"]').type(password)
-      cy.get('.genesis-gate').find('.sign-button').click()
+
+      // Genesis creates and persists the identity, then HOP locks it. Complete
+      // the returning-peer unlock step in the same browser session.
+      cy.get('.genesis-gate .loading-spinner input[type="password"]', { timeout: 60000 })
+        .should('be.visible')
+        .type(password)
+      cy.get('.genesis-gate .loading-spinner .sign-button').click()
     } else {
-      cy.log('Account modal open but genesis-gate not found - checking status')
+      cy.log('Returning peer: entering password')
+      cy.get('.genesis-gate .loading-spinner input[type="password"]').type(password)
+      cy.get('.genesis-gate .loading-spinner .sign-button').click()
     }
   })
   
   // Wait for the app to transition to the authenticated state
   // We check that the button no longer says "Sign-in" and instead indicates account/peer status
   // Note: accountStore.accountMenu changes to 'account' on success
-  cy.get("#self-auth-connect", { timeout: 40000 }).should('contain', 'account')
+  cy.get("#self-auth-connect", { timeout: 60000 }).should('contain', 'account')
 })
 
 Cypress.Commands.add('login', (password = 'testbee') => {

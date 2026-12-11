@@ -357,10 +357,6 @@ import { teachingStore } from '@/stores/teachingStore.js'
     grid-template-columns: 1fr;
   }
 
-  .select-caldate {
-    min-width: 340px;
-  }
-
   #select-range-type {
     margin-top: .2em;
     margin-left: .5em;
@@ -371,11 +367,6 @@ import { teachingStore } from '@/stores/teachingStore.js'
   .context-time {
     display: inline-block;
     margin: 0em;
-  }
-
-  #view-time {
-    margin-top: 10px;
-    font-size: 1.4em;
   }
 
   .time-tools {

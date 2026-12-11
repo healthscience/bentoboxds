@@ -114,23 +114,4 @@ const handleButtonClick = () => {
   background: #3b82f6;
   transform: rotate(45deg);
 }
-
-.switch-btn {
-  flex: 1;
-  border: none;
-  background: white;
-  padding: 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  font-size: 1.2rem;
-}
-
-.switch-btn.active {
-  background: #3b82f6;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
-}
 </style>

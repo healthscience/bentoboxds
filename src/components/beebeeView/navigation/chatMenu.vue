@@ -277,11 +277,6 @@ const toggleShowMore = () => {
   margin-bottom: 1em;
 }
 
-.category-header {
-  font-weight: bold;
-  margin-top: 1em;
-}
-
 .show-more-button {
   margin-top: 1em;
   padding: 0.5em 1em;
@@ -310,14 +305,9 @@ const toggleShowMore = () => {
     background-color: blue;
     }
 
-  #chat-form-save, #space-form-save {
+  #chat-form-save {
     margin-bottom: 1em;
     }
-
-  .spaces {
-    position: relative;
-    height: 2em;
-  }
 
   .live-drop-zone {
     display: grid;
@@ -328,10 +318,6 @@ const toggleShowMore = () => {
 
   .live-drop-zone:hover {
     background-color: rgb(244, 245, 246);
-  }
-
-  #message-question {
-    text-align: center;
   }
 }
 </style>

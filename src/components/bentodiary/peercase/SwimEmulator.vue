@@ -304,12 +304,8 @@ const handleMockTick = (dataPoint) => {
     pointer-events: none; /* Let clicks pass THROUGH the SVG container */
   }
 
-  .resonance-svg {
-    pointer-events: none; 
-  }
-
   /* But allow clicks on actual interactive parts if needed later */
-  .cue-point, .play-btn, .env-picker button {
+  .play-btn, .env-picker button {
     pointer-events: all; /* Ensure buttons remain clickable */
   }
 

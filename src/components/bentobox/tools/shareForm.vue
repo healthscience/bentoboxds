@@ -109,10 +109,4 @@ import { accountStore } from '@/stores/accountStore.js'
   padding: .2em;
 }
 
-@media (min-width: 1024px) {
-
-
-
-}
-
 </style>

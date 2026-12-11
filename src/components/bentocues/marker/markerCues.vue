@@ -113,9 +113,4 @@ import { aiInterfaceStore } from '@/stores/aiInterface.js'
   margin-bottom: .5em;
 }
 
-@media (min-width: 1024px) {
-
-
-}
-
 </style>

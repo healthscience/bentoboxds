@@ -258,55 +258,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
   box-shadow: inset 0px 0px 0px 300px rgb(245, 244, 213);
 }
 
-#bento-flake-center {
-  position: fixed;
-  display: grid;
-  border: 0px solid rgb(5, 29, 170);
-  background: #eee4d2;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  opacity: 90%;
-}
-
-.container-flake {
-  border: 1px solid lightgray;
-  width: 30vw;
-}
-
-.cue-branch {
-  display: inline;
-}
-
-#cues-one {
-  transform: rotate(30deg)
-}
-
-#cues-two {
-  position: relative;
-  left: 100px;
-  top: 0px;
-  transform: rotate(320deg)
-}
-
-#cues-three {
-  margin-top: 120px;
-  margin-left: 0px;
-  transform: rotate(-30deg)
-}
-
-#cues-four {
-  position: relative;
-  left: 100px;
-  top: 120px;
-  transform: rotate(30deg)
-}
-
 .active {
   background-color: rgb(113, 172, 114);
 }
@@ -549,39 +500,15 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
       opacity: 1; /* Show tooltip on hover */
     }
 
-    .bento-flake-quant {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-top: 120px;
-      margin-left: 80px;
-    }
-
     /* four basic quadrants */
 
     /* four basic quadrants */
-    #new-doughnut-cues {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-
-    #doughnut-size {
-      min-height: 40vh;
-      min-width: 40vw;
-    }
-
-    .pie {
-      position: relative;
-    }
 
     #return-modal-close {
       text-align: right;
     }
 
     /*  fliters  */
-    #filter-cues {
-      margin-left: 2em;
-    }
 
     /* flake */
 
@@ -590,10 +517,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
       --s: 32px;  /* size  */
       --m: 1px;    /* margin */
       --f: calc(1.732 * var(--s) + 4 * var(--m)  - 1px);
-    }
-
-    .container {
-      font-size: 0; /*disable white space between inline block element */
     }
 
     .flake-cue {
@@ -610,16 +533,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
 
     .flake-cue:nth-child(odd) {
       background:green;
-    }
-
-    .container::before {
-      content: "";
-      width: calc(var(--s)/2 + var(--m));
-      float: left;
-      height: 120%;
-      shape-outside: repeating-linear-gradient(     
-      #0000 0 calc(var(--f) - 3px),
-      #000  0 var(--f));
     }
     #flake-modal-header {
       display: grid;

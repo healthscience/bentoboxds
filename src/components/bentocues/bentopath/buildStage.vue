@@ -275,12 +275,6 @@ textarea {
   font-size: 1.4em;
 }
 
-#path-buttons {
-  display: grid;
-  grid-template-columns: 1fr;
-  height: 200px;
-}
-
 #save-stage-button {
   display: grid;
   grid-template-columns: 1fr;
@@ -288,19 +282,5 @@ textarea {
   height: 2em;
   font-size: 1.2em;
   margin-top: 1em;
-}
-
-#complete-path-button {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 20vw;
-  height: 2em;
-  font-size: 1.2em;
-  margin-top: 1em;
-}
-
-@media (min-width: 1024px) {
-
-  
 }
 </style>

@@ -206,11 +206,6 @@ const storeLibrary = libraryStore()
     list-style: none;
   }
 
-  #source-holder {
-    display: grid;
-    border: 2px solid rgb(0, 0, 0);
-  }
-
   #auto-column {
     margin-left: 2em;
   }

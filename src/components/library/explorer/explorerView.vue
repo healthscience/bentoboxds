@@ -208,13 +208,4 @@ watch(() => props.scope, (scope) => {
 .explorer-content {
   min-height: 400px;
 }
-
-.empty-state {
-  padding: 2rem;
-  text-align: center;
-  color: #64748b;
-  background: #f8fafc;
-  border-radius: 8px;
-  border: 1px dashed #cbd5e1;
-}
 </style>

@@ -141,37 +141,6 @@ const choicedeviceEvent = () => {
   justify-self: end;
 }
 
-.networkactive {
-  background-color: rgb(227, 243, 218);
-}
-
-.active {
-  border: 2px solid orange;
-  background-color: antiquewhite;
-}
-
-.data-options {
-  display: grid;
-  grid-template-columns: 8fr 1fr;
-}
-
-.data-option-select {
-  display: inline-block;
-  padding: 0.25em;
-  margin-bottom: 0.6em;
-  width: 100%;
-}
-
-.date-option-select {
-  display: inline-block;
-  padding: 0.25em;
-  margin-bottom: 0.6em;
-}
-
-.active {
-  background-color: rgb(113, 172, 114);
-}
-
 .ai-text-message {
   padding: 10px 15px;
   background-color: #f8f8f8;

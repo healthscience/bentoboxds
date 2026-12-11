@@ -126,27 +126,10 @@ import { libraryStore } from '@/stores/libraryStore.js'
     font-size: .7em;
   }
 
-  #data-columns {
-    border: 1px solid orange;
-    min-height: 400px;
-    vertical-align: text-top;
-    display: inline-block;
-    width: 40%;
-  }
-
   .list-group {
     border: 1px solid lightgrey;
     background-color: white;
     min-height: 4em;
-  }
-
-  .list-group-item {
-    display: block;
-    width: 80%;
-    padding: .5em;
-    margin: 1em;
-    border: 1px solid lightgrey;
-    background-color: #E6ECEC;
   }
 
   .list-dt-item {

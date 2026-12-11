@@ -519,19 +519,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
 }
 
 /*  media bar  */
-#bento-media {
-  position: absolute;
-  z-index: 33;
-  top: 10;
-  left: 20;
-  border-bottom: 1px solid lightgrey;
-  border-left: 1px solid lightgrey;
-  border-right: 1px solid lightgrey;
-  padding: 1em;
-  background: rgb(190, 190, 243);
-  width: 300px;
-  opacity: .8;
-}
 
 /* decision tools */
 #bento-cue-decicion {
@@ -654,19 +641,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
   }
 
   /*  media bar  */
-  #bento-media {
-    position: absolute;
-    z-index: 33;
-    top: 10;
-    left: 20;
-    border-bottom: 1px solid lightgrey;
-    border-left: 1px solid lightgrey;
-    border-right: 1px solid lightgrey;
-    padding: 1em;
-    background: rgb(176, 176, 204);
-    width: 300px;
-    opacity: .8;
-  }
 
   /* decision tools */
   #bento-cue-decicion {

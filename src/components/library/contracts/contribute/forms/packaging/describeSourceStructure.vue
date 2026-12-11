@@ -76,9 +76,5 @@ import { libraryStore } from '@/stores/libraryStore.js'
     margin: 1em;
     background-color: bisque;
   }
-
-  .tables-option {
-    background-color: bisque;
-  }
 }
 </style>

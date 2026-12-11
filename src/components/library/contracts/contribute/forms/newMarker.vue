@@ -27,10 +27,5 @@ input {
   width: 40vw;
   margin-bottom: 2em;
 }
-
-  @media (min-width: 1024px) {
-
-
-  }
   
 </style>

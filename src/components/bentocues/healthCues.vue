@@ -258,35 +258,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
       grid-template-columns: 1fr;
     }
 
-    #new-cue-space {
-      display: grid;
-      grid-template-columns: 3fr 1fr 2fr;
-    }
-
-    #build-cues {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    #add-cue-form {
-      display: grid;
-      align-self: end;
-      margin-left: 2em;
-    }
-
-    #add-cue-form input{
-      width: 40vw;
-      font-size: 1.2em;
-    }
-
-    #cue-add {
-      display: grid;
-      justify-items: start;
-      margin-left: .1em;
-      font-size: 1.2em;
-      width: 100px;
-    }
-
     #wheel-tools {
       margin: 1em;
     }
@@ -295,64 +266,9 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
       border: 0px solid red;
     }
 
-    /* four basic quadrants */
-    #decision-doughnut {
-      min-height: 60vh;
-    }
-
-    #decision-doughnut-cues {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    #decision-reason {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    #decision-biomarkers {
-      min-height: 10vh;
-      margin:1em;
-    }
-
-    #decision-diary {
-      min-height: 10vh;
-      margin:1em;
-    }
-
-    .reason-container {
-      padding: 1.2em;
-      margin: 1.2em;
-      border: 1px solid lightblue;
-    }
-
-    #peer-add-positive {
-      background-color: #e6e7e7;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      justify-items: center;
-      margin-top: 2em;
-    } 
-
-    #peer-add-concern {
-      background-color: #e6e7e7;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      justify-items: center;
-      margin-top: 2em;
-    } 
+    /* four basic quadrants */ 
 
     /* four basic quadrants */
-    #new-doughnut-cues {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-
-    #doughnut-size {
-      min-height: 40vh;
-      min-width: 40vw;
-    }
 
     .pie {
       position: relative;
@@ -365,15 +281,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
     }
     #return-modal-close {
       text-align: right;
-    }
-
-    .decision-elements {
-      display: inline-block;
-    }
-
-    .decision-element-btn {
-      margin-left: 1em;
-      padding: .4em;
     }
 
     #cues-views-tools {

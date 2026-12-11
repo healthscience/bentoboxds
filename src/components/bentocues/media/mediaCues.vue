@@ -106,9 +106,5 @@ import { aiInterfaceStore } from '@/stores/aiInterface.js'
   height: 200px;
   border: 0px solid red;
 }
-@media (min-width: 1024px) {
-
-
-}
 
 </style>

@@ -75,12 +75,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
 </script>
 
 <style scoped>
-.active {
-  background-color: darkblue;
-  border: 1px solid lightblue;
-}
-
-
 #marker-content {
   height: inherit;
   width: inherit;
@@ -91,11 +85,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
   #marker-box {
     height: 300px;
     width: 100%;
-  }
-
-  .active {
-    background-color: darkblue;
-    border: 1px solid lightblue;
   }
 
   #marker-bar {

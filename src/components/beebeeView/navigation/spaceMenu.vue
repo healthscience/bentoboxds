@@ -419,30 +419,12 @@ import { ref, computed, onMounted } from 'vue'
   background-color: green;
 } */
 
-.live-drop-zone {
-  display: block;
-  height: 2em;
-}
-
   @media (min-width: 1024px) {
 
     #space-menu {
       display: grid;
       grid-template-columns: 1fr;
       min-height: 300px;
-    }
-
-    .menulive {
-      background-color: 1px solid green;
-    }
-
-    .live-drop-zone {
-      height: 100%;
-      border: 0px dashed rgb(228, 137, 39);
-    }
-
-    .live-drop-zone:hover {
-      background-color: rgb(244, 245, 246);
     }
 
     #gule-cues {

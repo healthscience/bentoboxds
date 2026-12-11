@@ -491,39 +491,6 @@ const saveCueBodyMapLocation = () => {
     margin-bottom: 1rem;
   }
 
-  .mode-buttons {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-
-  .mode-button {
-    display: grid;
-    grid-template-rows: auto auto;
-    align-items: center;
-    justify-content: center;
-    background-color: #b8cde2;
-    color: #140d6b;
-    border: none;
-    border-radius: 4px;
-    padding: 10px;
-    font-size: 12px;
-    cursor: pointer;
-    transition:
-      background-color 0.3s ease,
-      transform 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-
-  .mode-button:hover {
-    background-color: #9fb8d4;
-  }
-
-  .mode-icon {
-    font-size: 24px;
-    margin-bottom: 5px;
-  }
-
   /* Accordion Styles */
   .accordion-section {
     margin-bottom: 0.5rem;
@@ -565,13 +532,6 @@ const saveCueBodyMapLocation = () => {
     padding: 10px;
     max-height: 400px;
     overflow-y: auto;
-  }
-
-  .placeholder-content {
-    font-size: 12px;
-    color: #666;
-    font-style: italic;
-    padding: 10px;
   }
 
   /* Peer Navigation Styles */
@@ -640,51 +600,6 @@ const saveCueBodyMapLocation = () => {
     font-size: 12px;
     color: #666;
     text-align: center;
-  }
-
-  #time-cycles {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
-  #besearch-cycles-time {
-    display: inline-grid;
-    height: 28px;
-    background-color: #b8cde2;
-    color: #140d6b;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    font-size: 14px;
-    cursor: pointer;
-    transition:
-      background-color 0.3s ease,
-      transform 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-
-  #cycle-periods {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    justify-items: center;
-    margin-bottom: 1em;
-  }
-
-  .cycle-period {
-    display: inline-grid;
-    height: 28px;
-    background-color: #b8cde2;
-    color: #140d6b;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    font-size: 14px;
-    cursor: pointer;
-    transition:
-      background-color 0.3s ease,
-      transform 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
   /* Interventions Styles */
   #interventions {

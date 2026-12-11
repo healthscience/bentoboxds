@@ -27,9 +27,4 @@
 #demo-lifestraps {
   margin-top: 2em;
 }
-
-@media (min-width: 1024px) {
-
-
-}
 </style>

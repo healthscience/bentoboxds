@@ -343,10 +343,6 @@ defineExpose({
   height: 100%;
 }
 
-.message-container {
-  margin-bottom: 1em;
-}
-
 .peer-message {
   text-align: right;
   margin-left: 20%;
@@ -362,13 +358,6 @@ defineExpose({
   margin: 10px 0;
   color: #6c757d;
   font-size: 0.8em;
-}
-
-.streaming-indicator {
-  display: inline-block;
-  width: 1em;
-  text-align: center;
-  animation: blink 1s infinite;
 }
 
 @keyframes blink {

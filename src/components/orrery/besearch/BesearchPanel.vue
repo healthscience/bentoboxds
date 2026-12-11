@@ -499,15 +499,6 @@ defineExpose({
 }
 
 /* Transitions */
-.slide-up-enter-active,
-.slide-up-leave-active {
-  transition: transform 0.3s ease;
-}
-
-.slide-up-enter-from,
-.slide-up-leave-to {
-  transform: translateY(100%);
-}
 
 /* Responsive */
 @media (max-width: 768px) {

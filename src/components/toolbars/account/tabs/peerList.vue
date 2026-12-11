@@ -394,16 +394,6 @@ import SocialGraph from '@/components/toolbars/account/graphs/socialGraph.vue'
   transform: translateY(-2px);
 }
 
-.type-peer {
-  font-weight: bold;
-  padding-left: 2em;
-}
-
-.raw-share-live {
-  display: grid-inline;
-  height: 3em;
-}
-
 .copied-message {
   display: fixed;
   background-color: rgb(188, 187, 233);
@@ -415,12 +405,6 @@ import SocialGraph from '@/components/toolbars/account/graphs/socialGraph.vue'
 
 .copied-message[style*="display: none"] {
   opacity: 0;
-}
-
-#network-keys {
-  display: grid;
-  grid-template-columns: 1fr 4fr 1fr;
-  padding: 1em;
 }
 
 #add-peer {
@@ -778,21 +762,6 @@ import SocialGraph from '@/components/toolbars/account/graphs/socialGraph.vue'
   #list-space {
     width: 80%;
     min-height: 80vh;
-  }
-
-  #network-keys {
-    display: grid;
-    grid-template-columns: 1fr 4fr 1fr;
-    border-bottom: 1px solid lightgrey;
-  }
-
-  .type-peer {
-    display: grid;
-    grid-template-columns: 3fr 5fr 1fr;
-    font-weight: bold;
-    padding-left: 1em;
-    padding-bottom: 1em;
-    margin-bottom: 1em;
   }
 
 }

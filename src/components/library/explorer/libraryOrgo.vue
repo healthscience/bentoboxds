@@ -103,60 +103,6 @@ const viewOrgo = (key, contract) => {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-#chart-column {
-  min-height: 400px;
-  display: flex;
-  flex-direction: column;
-}
-
-#cue-bentobox {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
-}
-
-#cue-wheel {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 1px solid #eee;
-}
-
-#beebee-feedback {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  min-height: 60px;
-}
-
-#relationship-glue {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.glue-btn {
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: white;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 0.85rem;
-}
-
-.glue-btn:hover {
-  background: #f1f5f9;
-}
-
-.glue-btn.active {
-  background: var(--sov-accent, #3b82f6);
-  color: white;
-  border-color: var(--sov-accent, #3b82f6);
-}
-
 #saved-cues {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -189,23 +135,9 @@ const viewOrgo = (key, contract) => {
   transform: translateY(-2px);
 }
 
-.seeding-status {
-  padding: 1rem;
-  margin-bottom: 1rem;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 600;
-}
-
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
-}
-
-.pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 #refresh-cues-btn {
@@ -281,25 +213,6 @@ const viewOrgo = (key, contract) => {
   margin-right: 0.5rem;
 }
 
-.content-links {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-.cue-link {
-  font-size: 0.75rem;
-  color: #3b82f6;
-  text-decoration: none;
-  padding: 2px 8px;
-  background: #eff6ff;
-  border-radius: 4px;
-}
-
-.cue-link:hover {
-  background: #dbeafe;
-}
-
 .json-block {
   background: #1e293b;
   color: #e2e8f0;
@@ -310,27 +223,8 @@ const viewOrgo = (key, contract) => {
   margin: 0;
 }
 
-.section-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-}
-
-.grid-item {
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-}
-
 .mt-1 { margin-top: 0.25rem; }
 .mt-2 { margin-top: 0.75rem; }
-
-.datatype-sub-section {
-  padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 6px;
-  border: 1px solid #edf2f7;
-}
 
 .toggle-raw-btn {
   background: none;
@@ -346,36 +240,6 @@ const viewOrgo = (key, contract) => {
 .toggle-raw-btn:hover {
   background: #f1f5f9;
   color: #475569;
-}
-
-.badge {
-  background: #e2e8f0;
-  color: #475569;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.color-swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  display: inline-block;
-  margin-right: 4px;
-  border: 1px solid rgba(0,0,0,0.1);
-}
-
-.timestamp-list {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed #e2e8f0;
-}
-
-.timestamp-item {
-  font-size: 0.75rem;
-  color: #64748b;
-  font-family: monospace;
 }
 
 @media (min-width: 1024px) {

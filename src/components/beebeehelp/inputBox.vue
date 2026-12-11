@@ -419,11 +419,6 @@ const handleNexusAction = (action) => {
   vertical-align: middle;
 }
 
-.nexus-focus {
-  color: #1e40af;
-  font-weight: 600;
-}
-
 .active-tool {
   color: blue;
 }

@@ -70,46 +70,16 @@ const closeBentoChat = () => {
   grid-template-columns: 1fr 1fr 1fr;
 }
 
-.btn-green {
-  display: inline;
-  width: 120px;
-}
-
 #spacechat {
   display: inline;
   font-size: 1.2em;
   font-weight: bold;
 }
 
-#return-modal-close {
-  text-align: right;
-}
-
 .space-chat {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-
-.context-selector {
-  display: flex;
-  justify-content: space-around;
-  padding: 1em;
-  background-color: #f0f0f0;
-  border-bottom: 1px solid #ccc;
-}
-
-.context-selector button {
-  padding: 0.5em 1em;
-  background-color: #e0e0e0;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.context-selector button.active {
-  background-color: #007bff;
-  color: white;
 }
 
 .context-content {
@@ -130,20 +100,10 @@ const closeBentoChat = () => {
     z-index: 1299;
   }
 
-  .btn-green {
-    display: inline;
-    width: 120px;
-    height: 30px;
-  }
-
   #spacechat {
     display: inline;
     font-size: 1.2em;
     font-weight: bold;
-  }
-
-  #return-modal-close {
-    text-align: right;
   }
 
   .chat-input {
@@ -155,27 +115,6 @@ const closeBentoChat = () => {
     display: flex;
     flex-direction: column;
     height: 100%;
-  }
-
-  .context-selector {
-    display: flex;
-    justify-content: space-around;
-    padding: 1em;
-    background-color: #f0f0f0;
-    border-bottom: 1px solid #ccc;
-  }
-
-  .context-selector button {
-    padding: 0.5em 1em;
-    background-color: #e0e0e0;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  .context-selector button.active {
-    background-color: #007bff;
-    color: white;
   }
 
   .context-content {

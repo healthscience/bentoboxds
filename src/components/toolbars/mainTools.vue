@@ -223,10 +223,6 @@ header {
   z-index: 12;
 }
 
-.bentoxbox-top {
-  border: 0px dash blue;
-}
-
 #logo-bb {
   display: grid;
   grid-template-columns: 1fr 4fr;
@@ -248,14 +244,6 @@ nav {
   text-align: center;
   margin-top: 2rem;
   border: 0px solid black;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
 }
 
 nav a {

@@ -39,20 +39,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
 
 <style scoped>
 
-#chat-interface {
-  height: 100%;
-  width: 100%;
-}
-
-#natlang-ai {
-  display: block;
-  border: 1px solid grey;
-  padding: 1em;
-  border-radius: 1em;
-  height: 60vh;
-  overflow-y: scroll;
-}
-
 #conversation {
   display: grid;
   height: auto;
@@ -101,57 +87,12 @@ import { libraryStore } from '@/stores/libraryStore.js'
   justify-self: end;
 }
 
-#beebee-chartspace {
-  width: 90%;
-}
-
-
-.chat-input {
-  position: absolute;
-  bottom: 10%;
-  margin-top: .5em;
-  margin-left: 30px;
-  width: 80%;
-}
-
-#buttommove {
-  color: white;
-}
-
   @media (min-width: 1024px) {
-    #chat-interface {
-      border: 0px solid blue;
-      width: 100%;
-    }
-
-    #natlang-ai {
-      display: block;
-      width: 100%;
-      border: 0px solid grey;
-      padding: 1em;
-      border-radius: 1em;
-      height: 80vh;
-      overflow-y: scroll;
-    }
 
     #conversation {
       display: block;
       min-height: 10vh;
       margin-top: 1em;
-    }
-
-    #beebee-chartspace {
-      height: auto;
-      width: 90%;
-      background-color: white;
-    }
-
-    .chat-input {
-      position: fixed;
-      bottom: 20px;
-      width: 76%;
-      border: 0px solid red;
-      z-index: 9;
     }
 
     .beebee-reply {
@@ -164,40 +105,8 @@ import { libraryStore } from '@/stores/libraryStore.js'
       margin-left: 40px;
     }
 
-    .active {
-      border: 2px solid orange;
-      background-color: antiquewhite;
-    }
-
-    .data-options {
-      display: grid;
-      grid-template-columns: 8fr 1fr;
-    }
-
-    .data-option-select {
-      display: inline-block;
-      padding: 0.25em;
-      margin-bottom: 0.6em;
-      width: 100%;
-    }
-
-    .date-option-select {
-      display: inline-block;
-      padding: 0.25em;
-      margin-bottom: 0.6em;
-    }
-
-    .active {
-      background-color: green;
-    }
-
     .networkactive {
       background-color: rgb(227, 243, 218);
-    }
-
-    .file-feedback-csv {
-      display: grid;
-      grid-template-columns: 1fr;
     }
   }
 </style>

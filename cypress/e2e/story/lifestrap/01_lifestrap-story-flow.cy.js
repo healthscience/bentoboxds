@@ -1,12 +1,20 @@
 describe('Lifestrap Story E2E Flow', () => {
+  // Runs against a dedicated, wiped-clean HOP store (~/.lifestrap-e2e) so the
+  // suite always starts from a brand-new BentoBoxDS install. The shared
+  // test-hop-storage (and its password) is left untouched.
+  // Requires port 9888 to be free: stop any manually running HOP first.
+  before(() => {
+    // Wipe once per run - later tests depend on state from earlier ones
+    cy.task('resetEmptyStorage')
+  })
+
   beforeEach(() => {
-    // Reset state before each test if necessary
-    cy.task("startServer")
+    cy.task('startEmptyServer').should('eq', 'happy')
     cy.login()
   })
 
   afterEach(() => {
-    cy.task("stopServer")
+    cy.task('stopEmptyServer')
   })
 
   it('1. First time lifestrap story creation', () => {
@@ -14,7 +22,7 @@ describe('Lifestrap Story E2E Flow', () => {
     cy.get('.toggle-life-tools-button').click()
 
     // Expand Life-straps
-    cy.contains('.accordion-header', 'Life-straps').click()
+    cy.contains('.accordion-header', 'Life-straps').click({ waitForAnimations: false })
     cy.get('.accordion-content').should('be.visible')
 
     // Click "New LifeStrap Story"
@@ -39,15 +47,17 @@ describe('Lifestrap Story E2E Flow', () => {
 
     // The peer closes the lens
     cy.get('.bottom-toggle-button').click()
-    // Verify it closed (height becomes small or content hidden)
-    cy.get('.bottom-panel-content').should('not.be.visible')
+    // Verify it collapsed; the lens content can remain rendered in default mode.
+    cy.get('.bottom-panel').should(($panel) => {
+      expect(parseFloat($panel.css('height'))).to.be.at.most(80)
+    })
   })
 
   it('2. BentoBoxDS is restarted and Orbit world is presented', () => {
 
     // The lifetool will have the one lifestrap story
     cy.get('.toggle-life-tools-button').click()
-    cy.contains('.accordion-header', 'Life-straps').click()
+    cy.contains('.accordion-header', 'Life-straps').click({ waitForAnimations: false })
     
     // Verify there is a lifestrap node
     cy.get('.life-strap-node', { timeout: 20000 }).should('have.length.at.least', 1)
@@ -60,17 +70,15 @@ describe('Lifestrap Story E2E Flow', () => {
     cy.get('.besearch-lens-grid', { timeout: 20000 }).should('be.visible')
   })
 
-  it('3. The peer closes the lens and starts a new process', () => {
-    // Peer closes the lens by clicking on it (toggle button)
-    cy.get('.bottom-panel-content').should('not.be.visible')
+  it('3. Restarts with the first story and starts another process', () => {
+    cy.get('.bottom-panel').should(($panel) => {
+      expect(parseFloat($panel.css('height'))).to.be.at.most(80)
+    })
 
-    // Open lifetool life panel (if not already open)
     cy.get('.toggle-life-tools-button').click()
+    cy.contains('.accordion-header', 'Life-straps').click({ waitForAnimations: false })
+    cy.get('.life-strap-node', { timeout: 20000 }).should('have.length.at.least', 1)
 
-    // Expand Life-straps
-    cy.contains('.accordion-header', 'Life-straps').click()
-
-    // Clicks on new lifestrap story
     cy.get('button[new-lifestrap-story]', { timeout: 20000 }).click()
 
     // Input new story
@@ -80,6 +88,5 @@ describe('Lifestrap Story E2E Flow', () => {
     // Verify process starts all over again (Lens opens with new data)
     cy.get('.bottom-panel', { timeout: 20000 }).should('be.visible')
     cy.get('.lens-box.capacity', { timeout: 20000 }).should('be.visible')
-    cy.get('.lens-box.capacity .variable-tag').should('have.length.at.least', 0)
   })
 })

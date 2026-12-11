@@ -92,12 +92,6 @@ const isExoCueOpen = computed(() => {
     justify-self: end;
   }
 
-  .conduction-form-item-single {
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 1em;
-  }
-
   .select-conduction-source {
     width: 20%;
   }

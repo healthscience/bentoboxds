@@ -614,14 +614,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
     display: grid;
   }
 
-  #bb-toolbar {
-    display: grid;
-    grid-template-columns: 1fr;
-    height: 400px;
-    width: 100%;
-    background-color:rgb(141, 145, 226);
-  }
-
   /* network graph and social map */
   #bentobox-network {
     display: grid;
@@ -654,18 +646,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin: 1em;
-  }
-
-  #past-box, #future-box {
-    position: relative;
-  }
-  
-  #past-box {
-    background-color: rgb(236, 236, 243);
-  }
-
-  #future-box {
-    background-color:#fff4f4;
   }
 
   #bb-expand-size {

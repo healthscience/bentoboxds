@@ -171,10 +171,6 @@ import { accountStore } from '@/stores/accountStore.js'
   background-color: #ffefd5;
 }
 
-.scale-space.active {
-  background-color: #4CAF50; /* Green */
-}
-
 .share-action {
   font-size: 1.1em;
 }
@@ -241,10 +237,6 @@ import { accountStore } from '@/stores/accountStore.js'
 
     .alternate-bk:nth-child(even) {
       background-color: #ffefd5;
-    }
-
-    .scale-space.active {
-      background-color: #4CAF50; /* Green */
     }
 
     .share-action {

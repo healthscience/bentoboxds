@@ -407,48 +407,4 @@ const handleToggle = (e) => {
 .lens-section, .attunement-section, .heli-section, .graft-section, .emulation-section, .tinker-section {
   height: 100%;
 }
-
-.besearch-part-section {
-  margin-bottom: 12px;
-}
-
-.besearch-bar {
-  background: rgba(0, 255, 204, 0.1);
-  border-color: rgba(0, 255, 204, 0.3);
-}
-
-.besearch-bar .lens-label {
-  color: #00ffcc;
-}
-
-.besearch-expanded-content {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 12px;
-}
-
-.part-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.part-header h4 {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #00ffcc;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.collapse-icon {
-  color: #718096;
-  font-size: 0.8rem;
-}
 </style>

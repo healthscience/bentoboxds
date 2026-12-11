@@ -64,25 +64,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
     border: 0px dashed blue;
   }
 
-  .nxplist-showspace {
-    padding-left: 2em;
-  }
-
-  .nxplist-space.active {
-    font-size: 1.2em;
-    background-color: #4CAF50; /* Green */
-    border: none;
-    color: white;
-    padding: 6px 14px;
-    margin-right: 2em;
-    margin-left: 2em;
-    text-align: center;
-  }
-
-  .nxp-experimentslist {
-    padding: 1em;
-  }
-
   .experiment-info {
     border: 0px solid grey;
     text-align: center;

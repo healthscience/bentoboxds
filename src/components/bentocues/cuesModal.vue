@@ -87,20 +87,6 @@
  * these styles.
  */
 
-.modal-enter-from {
-  opacity: 0;
-}
-
-.modal-leave-to {
-  opacity: 0;
-}
-
-.modal-enter-from .modal-container,
-.modal-leave-to .modal-container {
-  -webkit-transform: scale(1.1);
-  transform: scale(1.1);
-}
-
 .modal-footer {
   display: grid;
   grid-template-columns: 9fr 1fr;

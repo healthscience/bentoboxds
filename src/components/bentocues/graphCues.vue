@@ -191,13 +191,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
 
   @media (min-width: 1024px) {
 
-    #bento-graph {
-      display: grid;
-      grid-template-columns: 3fr 1fr;
-      border: 1px solid green;
-      height: 100%;
-    }
-
     #graph-holder {
       position: relative;
       display: grid;
@@ -210,9 +203,6 @@ import { bentoboxStore } from '@/stores/bentoboxStore.js'
     }
 
     /*  fliters  */
-    #filter-cues {
-      margin-left: 2em;
-    }
 
     #graph-modal-header {
       display: grid;

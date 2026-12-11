@@ -140,10 +140,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
   margin: 0 auto 1em auto;
 }
 
-.file-section input.web-path-file {
-  width: 20em;
-}
-
 .file-select {
   font-size: 1.2em;
 }
@@ -155,13 +151,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
 #web-file-path button {
   width: 6em;
   margin: 0 auto 1em auto;
-  font-size: 1.2em;
-}
-
-.url-remote-file {
-  font-size: 1.2em;
-  margin: 0 auto 1em auto;
-  width: 8em;
   font-size: 1.2em;
 }
 

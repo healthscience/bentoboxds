@@ -288,39 +288,6 @@ const hudStyle = computed(() => ({
   overflow: hidden;
 }
 
-.placeholder-content {
-  text-align: center;
-  color: var(--sov-accent);
-}
-
-.placeholder-content .icon {
-  font-size: 64px;
-  display: block;
-  margin-bottom: 20px;
-}
-
-.placeholder-content h3 {
-  margin: 0;
-  font-size: 24px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.placeholder-content p {
-  margin: 10px 0 0;
-  opacity: 0.7;
-}
-
-.grid-sidebar {
-  grid-column: 2;
-  z-index: 10;
-  padding: 20px;
-  background: #0a0a0a;
-  border-left: 1px solid #222;
-}
-
-.glass-panel button.active { background: var(--sov-accent); color: black; }
-
 .home-anchor {
   position: absolute;
   bottom: 100px; /* Above the agents footer */

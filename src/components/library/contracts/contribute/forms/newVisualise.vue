@@ -68,20 +68,10 @@ import { libraryStore } from '@/stores/libraryStore.js'
   justify-self: end;
 }
 
-#new-structure-lab {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
 .lab-item {
   display: grid;
   grid-template-columns: 2fr 1fr 2fr;
   margin-top: 2em;
-}
-
-@media (min-width: 1024px) {
-
-
 }
 
 </style>

@@ -395,15 +395,6 @@ const selectCueRel = (cueKey) => {
   padding-right: .6em;
 }
 
-.expand-wheel {
-  display: grid;
-  grid-template-columns: 1fr;
-  border: 1px solid lightblue;
-  margin-left: 1em;
-  margin-bottom: .4em;
-  cursor: pointer;
-}
-
 .glue-type {
   margin-bottom: 1em;
   margin-right: .6em;

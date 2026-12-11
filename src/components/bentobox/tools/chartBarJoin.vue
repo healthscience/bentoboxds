@@ -95,14 +95,6 @@ const visToolbarStatus = computed(() => {
 
 <style scoped>
 
-#vis-tools {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  background-color:rgb(224, 227, 243);
-  z-index: 12;
-}
-
 @media (min-width: 1024px) {
 
   #chart-toolbar {
@@ -110,23 +102,8 @@ const visToolbarStatus = computed(() => {
     grid-template-columns: 1fr 1fr;
   }
 
-  #vis-tools {
-    display: grid;
-    grid-template-columns: 1fr 3fr 1fr 1fr 1fr;
-  }
-
-  #grap-map {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
   .network-tools {
     border: 1px solid rgb(171, 171, 227);
-  }
-
-  .context-network {
-    margin-top: 1em;
-    margin-left: 2em;
   }
 
   .data-vis-action, .chart-calendar-update {

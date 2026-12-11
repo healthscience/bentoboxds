@@ -59,14 +59,5 @@ const props = defineProps({
 </script>
 
 <style scoped>
-  @media (min-width: 1024px) {
-
-  #line-chart-id {
-    display: relative;
-    height: 90%;
-    width: 90%;
-  }
-
-}
 
 </style>

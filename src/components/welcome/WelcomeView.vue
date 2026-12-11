@@ -57,14 +57,6 @@ const storeAI = aiInterfaceStore()
       border: 0px dashed green;
     }
 
-    .bento-history {
-      border: 3px solid red;
-      display: grid;
-      grid-template-columns: 1fr;
-      width: 20vw;
-      margin-top: 9em;
-    }
-
     .bentospace {
       display: grid;
       grid-template-columns: 1fr;

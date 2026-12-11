@@ -120,88 +120,14 @@ const activeEnvType = computed(() => props.currentEnv || "indoor");
   }
 }
 
-.resonance-pulse-container {
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.resonance-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible; /* Ensure glows aren't clipped */
-}
-
-.orbit-ring {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.2); /* Increased opacity */
-  stroke-width: 0.8; /* Doubled thickness for visibility */
-  transition: stroke 0.5s ease;
-}
-
 /* Specific ring accents to make them distinct */
-.metabolic-ring {
-  stroke: rgba(255, 77, 77, 0.3);
-}
-.ecological-ring {
-  stroke: rgba(64, 224, 255, 0.3);
-}
-.economic-ring {
-  stroke: rgba(182, 255, 59, 0.3);
-}
 
 /* Ensure these class names match the 'orbit' property in your data exactly */
-.cue-point.metabolic {
-  fill: #ff4d4d !important;
-}
-.cue-point.environment {
-  fill: #ffffff !important;
-}
-.cue-point.ecological {
-  fill: #40e0ff !important;
-}
-.cue-point.economic {
-  fill: #b6ff3b !important;
-}
 
 /* If they are still black, it might be because the 'orbit' property 
    in your JS is capitalized or slightly different (e.g., 'Economic' vs 'economic') */
 
 /* The NEW Environment Layer accents */
-.environment-ring.indoor {
-  stroke: #00f2ff;
-  stroke-width: 1.2;
-  opacity: 0.8;
-  stroke-dasharray: 2 2;
-}
-.environment-ring.natural {
-  stroke: #b6ff3b;
-  stroke-width: 1.2;
-  opacity: 0.8;
-}
-.environment-ring.river {
-  stroke: #4d94ff;
-  stroke-width: 1.2;
-  opacity: 0.8;
-}
-
-.resonance-spoke {
-  stroke: #fff;
-  stroke-width: 0.8;
-  filter: url(#glow);
-}
-.solar-hand {
-  stroke: #00f2ff;
-  stroke-width: 0.4;
-  stroke-dasharray: 1 1;
-}
 
 /* Ensure dots are large enough to see */
-.cue-point {
-  r: 2;
-  filter: drop-shadow(0 0 3px currentColor);
-}
 </style>

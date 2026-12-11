@@ -129,10 +129,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
     background-color: bisque;
   }
 
-  .tables-option {
-    background-color: bisque;
-  }
-
   .select-table-db {
     width: 100%;
   }

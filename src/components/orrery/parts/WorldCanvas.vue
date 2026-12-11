@@ -93,8 +93,7 @@ defineExpose({ saveCue, startDrawing, startTagging });
 }
 
 /* Force everything into the first cell to overlap */
-.world-layer-stack,
-.tool-interaction-layer {
+.world-layer-stack {
   grid-area: 1 / 1;
   display: grid;
   height: 100%;
@@ -118,12 +117,6 @@ defineExpose({ saveCue, startDrawing, startTagging });
   grid-template-rows: 1fr;
 }
 
-.anatomy-silhouette {
-  grid-area: torso;
-  opacity: 0.2;
-  filter: saturate(0.5);
-}
-
 /* EARTH WORLD: Specific Geographic Grid */
 .earth-grid {
   background: transparent;
@@ -132,33 +125,8 @@ defineExpose({ saveCue, startDrawing, startTagging });
 }
 
 /* TOOL LAYER */
-.tool-interaction-layer {
-  z-index: 10;
-  pointer-events: none;
-}
-
-.tool-wrapper {
-  pointer-events: auto;
-  cursor: grab;
-  width: fit-content;
-  height: fit-content;
-}
-
-.is-dragging {
-  pointer-events: auto; /* Catch moves while dragging */
-}
 
 /* Besearch Slide-left Transition */
-.slide-left-enter-active,
-.slide-left-leave-active {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
-}
-
-.slide-left-enter-from,
-.slide-left-leave-to {
-  transform: translateX(-100%);
-  opacity: 0;
-}
 
 .besearch-layer {
   z-index: 5000; /* Extremely high to debug */

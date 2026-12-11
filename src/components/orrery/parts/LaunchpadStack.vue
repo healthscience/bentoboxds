@@ -185,12 +185,6 @@ const syncPublicLibrary = () => {
   color: white;
 }
 
-.manifest-nudge {
-  font-weight: 800;
-  color: #38205f;
-  animation: nudge-x 2s infinite ease-in-out;
-}
-
 @keyframes nudge-x {
   0%,
   100% {

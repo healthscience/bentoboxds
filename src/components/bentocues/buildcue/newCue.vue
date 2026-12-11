@@ -256,10 +256,6 @@ input {
   font-size: 1.2em;
 }
 
-#cue-add {
-  height: 2em;
-}
-
 #save-cues-network {
   display: grid;
   grid-template-columns: 1fr;
@@ -272,9 +268,5 @@ input {
   font-size: 1.2em;
   margin-top: 2em;
   margin-bottom: 2em;
-}
-@media (min-width: 1024px) {
-
-
 }
 </style>

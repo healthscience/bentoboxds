@@ -99,16 +99,6 @@ const closedataBox = () => {
 </script>
 
 <style scoped>
-#space-toolbar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background-color: antiquewhite;
-}
-
-#dataBox-holder {
-  border: 0px solid red;
-}
-
 #return-modal-close {
   text-align: right;
   cursor: pointer;
@@ -156,11 +146,6 @@ const closedataBox = () => {
 }
 
 @media (min-width: 1024px) {
-  #dataBox-holder {
-    height: 80vh;
-    width: 100%;
-    overflow: scroll;
-  }
 
   #space-modal-header {
     display: grid;

@@ -24,10 +24,5 @@ const storeLibrary = libraryStore()
 input {
   width: 40vw;
 }
-
-  @media (min-width: 1024px) {
-
-
-  }
   
 </style>

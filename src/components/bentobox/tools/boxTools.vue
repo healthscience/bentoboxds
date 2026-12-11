@@ -321,12 +321,6 @@ const selectedTimeFormat = ref('timeseries')
   overflow: visible;
 }
 
-#bentobox-cell {
-  display: block;
-  border: 0px solid grey;
-  z-index: 9;
-}
-
 #bb-toolbar {
   display: grid;
   grid-template-columns: 4fr 1fr 1fr 1fr 1fr 1fr 1fr;
@@ -340,66 +334,6 @@ const selectedTimeFormat = ref('timeseries')
   position: relative;
   overflow: visible;
   z-index: 31;
-}
-
-#bb-network-graph {
-  display: none;
-}
-
-#bb-world-map {
-  display: none;
-}
-
-#bentobox-holder {
-  position: relative;
-  border: 1px solid rgb(128, 128, 128);
-}
-
-#peer-bentobox {
-  position: relative;
-  border: 1px solid grey;
-  display: grid;
-  grid-template-columns: 1fr;
-  margin: 1em;
-}
-
-#bento-past {
-  display: grid;
-  grid-template-columns: 1fr;
-  min-width: 10vw;
-  min-height: 10vh;
-}
-
-#past-box, #future-box {
-  position: relative;
-}
-
-#past-vis {
-  position: relative;
-  min-width: 10vw;
-  min-height: 10vh;
-}
-
-#bento-future {
-  position: relative;
-  border:1px dashed orange;
-  min-width: 10vw;
-  min-height: 10vh;
-}
-
-.future-show {
-  display: none;
-}
-
-
-.future-show.active {
-  display: block;
-}
-
-#bb-expand-size {
-  display: block;
-  width: 100%;
-  background-color:  rgb(141, 145, 226);
 }
 
 .bb-bar-main {
@@ -430,93 +364,12 @@ const selectedTimeFormat = ref('timeseries')
     width: 100px;
   }
 
-  #bentobox-cell {
-    display: block;
-    min-height: inherit;
-    min-width: inherit;
-    z-index: 9;
-  }
-
   #bb-toolbar {
     position: relative;
     display: grid;
     grid-template-columns: 4fr 1fr 1fr 1fr 1fr 1fr 1fr;
     width: 100%;
     background-color:rgb(141, 145, 226);
-  }
-
-  #bb-network-graph {
-    display: none;
-  }
-
-  #bb-world-map {
-   display: none;
-  }
-
-  #bentobox-holder {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr;
-    background-color: beige;
-    /* min-height: inherit;
-    min-width: inherit; */
-  }
-
-  #peer-bentobox {
-    position: relative;
-    border: 1px solid grey;
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 1em;
-  }
-
-  #network-bentobox {
-    border: 1px solid grey;
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    margin: 1em;
-  }
-
-  #past-box, #future-box {
-    position: relative;
-  }
-  
-  #past-box {
-    background-color: rgb(236, 236, 243);
-  }
-
-  .future-show {
-    display: none;
-  }
-
-  .future-show.active {
-    display: block;
-  }
-
-  #future-box {
-    background-color:#fff4f4;
-  }
-
-  #bento-past {
-    display: grid;
-    grid-template-columns: 1fr;
-    border:1px dashed blue;
-    height: auto;
-    width: auto;
-  }
-
-  #bento-future {
-    position: relative;
-    border: 2px dashed orange;
-    height: auto;
-    width: auto;
-  }
-
-  #bb-expand-size {
-    position: relative;
-    width: 100%;
-    height: 40px;
-    background-color: rgb(141, 145, 226);
   }
 
   .active {

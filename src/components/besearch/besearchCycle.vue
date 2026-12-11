@@ -485,13 +485,6 @@ import { useBesearchCanvas } from '@/composables/useBesearchCanvas.js'
   min-width: 0;
 }
 
-#cycle-periods {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  justify-items: center;
-  margin-bottom: 1em;
-}
-
 #canvas-container {
   position: relative;
   width: 100% !important;
@@ -691,13 +684,6 @@ import { useBesearchCanvas } from '@/composables/useBesearchCanvas.js'
       width: 100%;
       height: 100%;
       position: relative;
-    }
-
-    #cycle-periods {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-      justify-items: center;
-      margin-bottom: 1em;
     }
 
     #canvas-container {

@@ -53,9 +53,6 @@ import { libraryStore } from '@/stores/libraryStore.js'
 <style scoped>
 
 @media (min-width: 1024px) {
-  #k-toolkit {
-    border: 0px solid red;
-  }
 
   .vis-refcontract {
     border: 1px solid white;

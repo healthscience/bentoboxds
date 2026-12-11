@@ -55,18 +55,4 @@ p {
   padding: .5em;
 }
 
-@media (min-width: 1024px) {
-  #about-shaper {
-    border: 0px dashed green;
-  }
-
-  .aboutspace {
-    display: grid;
-    grid-template-columns: 1fr;
-    border: 0px solid blue;
-    width: 70vw;
-    margin-top: 140px;
-  }
-}
-
 </style>

@@ -37,20 +37,11 @@
   float: left;
 }
 
-#setup-tools {
-
-}
-
 #stage-display {
   float: left;
   min-height: 100px;
   width: 200px;
   border: 2px solid lightgrey;
-}
-
-@media (min-width: 1024px) {
-
-  
 }
 
 </style>

@@ -226,31 +226,9 @@ const resetForm = () => {
 
 .cues-toggle-btn:hover { background: rgba(0, 0, 0, 0.1); }
 
-.dark-theme .cues-toggle-btn { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); color: #fff; }
-
-.dark-theme .cues-toggle-btn:hover { background: rgba(255, 255, 255, 0.1); }
-
 .metric-row { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
 .cue-input { font-family: monospace; }
-.meaning-input, .code-input { width: 100%; height: 50px; margin-top: 5px; font-family: monospace; }
 .commit-btn { width: 100%; margin-top: 20px; padding: 10px; background: #000; color: #fff; }
-
-
-  .authoring-workspace {
-    background: rgba(0, 0, 0, 0.02);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 12px;
-    padding: 15px;
-    margin: 15px 0;
-    display: grid;
-    width: 100%;
-    gap: 12px;
-  }
-
-  .dark-theme .authoring-workspace {
-    background: rgba(255, 255, 255, 0.02);
-    border-color: rgba(255, 255, 255, 0.08);
-  }
 
   .author-header {
     display: flex;
@@ -270,10 +248,6 @@ const resetForm = () => {
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 
-  .dark-theme .form-group-header {
-    border-bottom-color: rgba(255, 255, 255, 0.05);
-  }
-
   #orgo-cues-tools {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -285,39 +259,10 @@ const resetForm = () => {
     margin-top: 2em;
   }
 
-  .section-explanation {
-    font-size: 0.75rem;
-    opacity: 0.65;
-    margin-top: -4px;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-
-  .cue-definition-block {
-    background: rgba(0, 0, 0, 0.01);
-    border: 1px dashed rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 8px;
-  }
-
-  .dark-theme .cue-definition-block {
-    background: rgba(255, 255, 255, 0.01);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
   .form-grid-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-  }
-
-  .form-grid-row.triple {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  .center-text {
-    text-align: center;
   }
 
   .author-form label {
@@ -340,28 +285,9 @@ const resetForm = () => {
     color: inherit;
   }
 
-  .dark-theme .author-form input, .dark-theme .author-form textarea {
-    background: rgba(0, 0, 0, 0.3);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
   .author-form textarea {
     height: 60px;
     resize: vertical;
-  }
-
-  .author-form textarea.code-editor {
-    font-family: "Space Mono", monospace;
-    height: 120px;
-    font-size: 0.75rem;
-    background: #1e1e1e;
-    color: #a9b7c6;
-    border-color: #2b2b2b;
-  }
-
-  .full-width {
-    width: 100%;
-    margin-top: 10px;
   }
 
   .upload-success-message {

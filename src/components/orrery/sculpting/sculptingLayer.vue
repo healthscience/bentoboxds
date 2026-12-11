@@ -1028,20 +1028,6 @@ const builNewInstrument = () => {
 }
 
 /* Slide Panel Transition */
-.slide-panel-enter-active,
-.slide-panel-leave-active {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-}
-
-.slide-panel-enter-from {
-  transform: translateX(-20px);
-  opacity: 0;
-}
-
-.slide-panel-leave-to {
-  transform: translateX(-20px);
-  opacity: 0;
-}
 
 .drawer-header {
   padding: 20px 15px;
@@ -1412,16 +1398,6 @@ const builNewInstrument = () => {
   border-bottom-color: rgba(255, 255, 255, 0.05);
 }
 
-.sculpt-slide-enter-active,
-.sculpt-slide-leave-active {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sculpt-slide-enter-from,
-.sculpt-slide-leave-to {
-  transform: translateX(-100%);
-}
-
 @keyframes pulse {
   0% {
     transform: scale(1);
@@ -1458,55 +1434,8 @@ const builNewInstrument = () => {
   color: #00796b;
 }
 
-.gelle-polyhedron-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.4;
-}
-
-.graft-bubble.mini {
-  padding: 2px 8px;
-  font-size: 0.6rem;
-  z-index: 2;
-}
-
 .dark-theme .instance-name {
   color: #00ffcc;
-}
-
-.tuning-controls.mini {
-  margin-top: 10px;
-  display: grid;
-  gap: 8px;
-}
-
-.instrument-item.dropped {
-  background: rgba(0, 121, 107, 0.05);
-  border: 1px solid rgba(0, 121, 107, 0.2);
-  padding: 10px 15px;
-  border-radius: 10px;
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: 12px;
-}
-
-.dark-theme .instrument-item.dropped {
-  background: rgba(0, 255, 204, 0.05);
-  border-color: rgba(0, 255, 204, 0.2);
-}
-
-.snap-btn {
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 0.7rem;
-  cursor: pointer;
 }
 
 .remove-btn {

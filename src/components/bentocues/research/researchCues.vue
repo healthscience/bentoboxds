@@ -108,9 +108,4 @@ import { cuesStore } from '@/stores/cuesStore.js'
   margin-top: 1em;
 }
 
-@media (min-width: 1024px) {
-
-
-}
-
 </style>

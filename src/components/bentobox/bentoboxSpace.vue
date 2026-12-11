@@ -218,7 +218,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
   position: relative;
 }
 
-.drag-container-1,
 .drag-container-2 {
   width: 100%;
   height: 40px;
@@ -232,19 +231,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
 #bb-toolbar {
   display: grid;
   grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
-}
-
-#bb-network-graph {
-  display: none;
-}
-
-#bb-world-map {
-  display: none;
-}
-
-#bentobox-holder {
-  position: relative;
-  border: 1px solid rgb(128, 128, 128);
 }
 
 .active {
@@ -265,7 +251,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
     position: relative;
   }
 
-  .drag-container-1,
   .drag-container-2 {
     width: 100%;
     height: 40px;
@@ -281,30 +266,6 @@ import { mapminiStore } from '@/stores/mapStore.js'
     grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
     width: 100%;
     /* background-color:rgb(141, 145, 226); */
-  }
-
-  #bb-network-graph {
-    display: none;
-  }
-
-  #bb-world-map {
-   display: none;
-  }
-
-  #bentobox-holder {
-    position: relative;
-    border: 1px solid blue;
-    display: grid;
-    grid-template-columns: 1fr;
-    background-color: beige;
-    /* min-height: inherit;
-    min-width: inherit; */
-  }
-
-  #beebee-tooblar.active {
-    display: grid;
-    background-color: rgb(105, 216, 105);
-    z-index: 10;
   }
 
 }

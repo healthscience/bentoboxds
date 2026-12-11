@@ -132,9 +132,4 @@ const storeWebsocket = useSocketStore()
   background-color: rgb(29, 51, 215);
 }
 
-
-@media (min-width: 1024px) {
-
-}
-
 </style>

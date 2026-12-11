@@ -239,18 +239,4 @@ import { libraryStore } from "@/stores/libraryStore.js";
 }
 
 /* BUTTON STYLES */
-.sov-demo-btn {
-  padding: 12px 20px;
-  background: white;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 1.5rem;
-}
-
-.sov-demo-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
 </style>

@@ -277,8 +277,7 @@ const describeArc = (x, y, r, start, end) => {
 .is-mini .sun-readout-overlay,
 .is-mini .cycles-whole,
 .is-mini .cycles-decimal,
-.is-mini .cycles-label,
-.is-mini .degree-sub {
+.is-mini .cycles-label {
   /* Allow events to bubble to the wrapper */
   pointer-events: none;
 }
@@ -369,14 +368,6 @@ const describeArc = (x, y, r, start, end) => {
   letter-spacing: 4px;
   text-align: center;
   margin: 1rem 0 0.5rem;
-}
-
-.degree-sub {
-  font-size: 1.1rem;
-  font-family: "Space Mono", monospace;
-  font-weight: 600;
-  color: #64748b;
-  text-align: center;
 }
 
 /* Calibration */

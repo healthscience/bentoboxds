@@ -340,13 +340,6 @@ const handleToggle = () => {
   width: 100%;
   overflow: visible; /* Changed from hidden to allow input zone to sit at bottom */
 }
-
-.header-text {
-  padding: 10px 20px;
-  opacity: 0.6;
-  font-size: 0.7rem;
-  font-weight: bold;
-}
 .panel-content-area {
   flex: 1;
   overflow: hidden;

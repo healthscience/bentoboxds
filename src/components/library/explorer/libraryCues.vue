@@ -318,60 +318,6 @@ onMounted(() => {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-#chart-column {
-  min-height: 400px;
-  display: flex;
-  flex-direction: column;
-}
-
-#cue-bentobox {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
-}
-
-#cue-wheel {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 1px solid #eee;
-}
-
-#beebee-feedback {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  min-height: 60px;
-}
-
-#relationship-glue {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.glue-btn {
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: white;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 0.85rem;
-}
-
-.glue-btn:hover {
-  background: #f1f5f9;
-}
-
-.glue-btn.active {
-  background: var(--sov-accent, #3b82f6);
-  color: white;
-  border-color: var(--sov-accent, #3b82f6);
-}
-
 #saved-cues {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
